@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
-  const authCookie = request.cookies.get("smkt_auth");
-  const { pathname } = request.url
-    ? new URL(request.url)
-    : { pathname: request.nextUrl.pathname };
+const locales = ["en", "pt"];
 
-  // Allow access to the login page and static assets/API routes
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
   if (
     pathname.startsWith("/login") ||
     pathname.startsWith("/_next") ||
@@ -16,7 +14,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // If cookie is missing or invalid, redirect to /login
+  if (!locales.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))) {
+    return NextResponse.redirect(new URL("/en", request.url));
+  }
+
+  const authCookie = request.cookies.get("smkt_auth");
+
   if (!authCookie || authCookie.value !== "true") {
     return NextResponse.redirect(new URL("/login", request.url));
   }
