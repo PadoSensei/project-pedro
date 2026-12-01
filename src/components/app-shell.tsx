@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
   Bot,
   GitBranch,
-  LayoutDashboard,
   Languages,
+  LayoutDashboard,
   ShieldCheck,
 } from "lucide-react";
 
@@ -51,7 +52,7 @@ const navigation = {
     workflows: "Fluxos de trabalho",
     language: "Idioma",
   },
-};
+} as const;
 
 const items = [
   { key: "dashboard", path: "", icon: LayoutDashboard },
@@ -61,27 +62,35 @@ const items = [
   { key: "workflows", path: "/workflows", icon: GitBranch },
 ] as const;
 
-export function AppShell({
-  lang,
-  children,
-}: {
+type AppShellProps = {
   lang: Locale;
   children: React.ReactNode;
-}) {
+};
+
+function AppShellContent({ lang, children }: AppShellProps) {
   const pathname = usePathname();
+
   const labels = navigation[lang];
   const basePath = `/${lang}`;
   const otherLocale: Locale = lang === "en" ? "pt" : "en";
-  const translatedPath = pathname.replace(/^\/(en|pt)(?=\/|$)/, `/${otherLocale}`);
+
+  const translatedPath = pathname.replace(
+    /^\/(en|pt)(?=\/|$)/,
+    `/${otherLocale}`
+  );
 
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader className="p-4">
-          <Link href={basePath} className="flex items-center gap-2 font-semibold">
+          <Link
+            href={basePath}
+            className="flex items-center gap-2 font-semibold"
+          >
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <span>PP</span>
             </div>
+
             <span className="group-data-[collapsible=icon]:hidden">
               Project Pedro
             </span>
@@ -93,6 +102,7 @@ export function AppShell({
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>{labels.overview}</SidebarGroupLabel>
+
             <SidebarGroupContent>
               <SidebarMenu>
                 {items.slice(0, 1).map((item) => {
@@ -118,11 +128,13 @@ export function AppShell({
 
           <SidebarGroup>
             <SidebarGroupLabel>{labels.workspace}</SidebarGroupLabel>
+
             <SidebarGroupContent>
               <SidebarMenu>
                 {items.slice(1).map((item) => {
                   const href = `${basePath}${item.path}`;
                   const Icon = item.icon;
+
                   const active =
                     pathname === href || pathname.startsWith(`${href}/`);
 
@@ -152,6 +164,7 @@ export function AppShell({
                 tooltip={`${labels.language}: ${otherLocale.toUpperCase()}`}
               >
                 <Languages />
+
                 <span>
                   {labels.language}: {otherLocale.toUpperCase()}
                 </span>
@@ -164,10 +177,20 @@ export function AppShell({
       <SidebarInset>
         <header className="flex h-14 items-center gap-3 border-b px-4">
           <SidebarTrigger />
+
           <div className="text-sm font-medium">Project Pedro</div>
         </header>
+
         <main className="flex-1 p-6 md:p-8">{children}</main>
       </SidebarInset>
     </SidebarProvider>
+  );
+}
+
+export function AppShell({ lang, children }: AppShellProps) {
+  return (
+    <Suspense fallback={null}>
+      <AppShellContent lang={lang} children={children} />
+    </Suspense>
   );
 }
