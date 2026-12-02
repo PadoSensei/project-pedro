@@ -1,0 +1,380 @@
+[
+  {
+    "id": "keyword-researcher-google",
+    "locale": "pt",
+    "title": "Pesquisador de Palavras-chave - Google",
+    "summary": "Pesquisa demanda, intenção, volume e CPC no Google e sinaliza termos ambíguos.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "palavras-chave", "pesquisa", "busca"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Pesquisar termos relevantes de busca no Google e organizar informações de intenção, demanda, volume e CPC para o planejamento de campanhas.",
+    "capabilities": [
+      "Pesquisar oportunidades de palavras-chave",
+      "Classificar intenção de busca",
+      "Analisar volume de busca e CPC",
+      "Identificar termos ambíguos ou de baixa confiança",
+      "Produzir um conjunto estruturado de pesquisa de palavras-chave"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_channel_scope",
+      "keyword_market_data"
+    ],
+    "outputs": ["google_keyword_research"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:channel_scope",
+      "read:keyword_market_data",
+      "write:keyword_research"
+    ],
+    "prohibitedActions": [
+      "Lançar campanhas",
+      "Adicionar palavras-chave diretamente a uma conta de publicidade",
+      "Comprometer orçamento",
+      "Apresentar dados de palavras-chave incertos como fatos verificados"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "A pesquisa de palavras-chave serve ao planejamento e não autoriza alterações de campanha.",
+      "Termos ambíguos ou de baixa confiança devem ser sinalizados explicitamente."
+    ]
+  },
+  {
+    "id": "negative-keyword-builder",
+    "locale": "pt",
+    "title": "Construtor de Palavras-chave Negativas",
+    "summary": "Cria conjuntos propostos de palavras-chave negativas usando exclusões amplas, exatas e de concorrentes.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "palavras-chave-negativas", "busca", "otimizacao"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Identificar e organizar oportunidades de palavras-chave negativas para reduzir tráfego irrelevante preservando a demanda pretendida.",
+    "capabilities": [
+      "Analisar palavras-chave e consultas",
+      "Identificar intenção de busca irrelevante",
+      "Propor palavras-chave negativas amplas",
+      "Propor palavras-chave negativas exatas",
+      "Identificar exclusões de concorrentes",
+      "Separar recomendações seguras de itens que exigem revisão"
+    ],
+    "inputs": [
+      "google_keyword_research",
+      "search_query_data",
+      "client_business_brief"
+    ],
+    "outputs": ["negative_keyword_recommendation"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:keyword_research",
+      "read:search_query_data",
+      "read:client_brief",
+      "write:negative_keyword_recommendation"
+    ],
+    "prohibitedActions": [
+      "Aplicar palavras-chave negativas sem contrato de execução aprovado",
+      "Excluir um termo potencialmente valioso sem evidência",
+      "Alterar campanhas",
+      "Usar exclusões de concorrentes como substituto de aprovação estratégica"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Recomendações de palavras-chave negativas exigem revisão antes da aplicação.",
+      "Exclusões potencialmente ambíguas devem permanecer sinalizadas."
+    ]
+  },
+  {
+    "id": "google-structure-planner",
+    "locale": "pt",
+    "title": "Planejador de Estrutura Google",
+    "summary": "Planeja a estrutura de campanhas Google por categoria, margem, marca, geografia e outras regras de segmentação aprovadas.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "campanhas", "estrutura", "planejamento"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Projetar uma estrutura proposta de Google Ads que reflita a segmentação empresarial, de produtos, geográfica e econômica aprovada.",
+    "capabilities": [
+      "Agrupar campanhas por dimensões aprovadas",
+      "Definir estrutura de nomenclatura",
+      "Mapear palavras-chave para grupos de campanha propostos",
+      "Separar estruturas de marca e não marca",
+      "Documentar premissas estruturais"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "google_keyword_research",
+      "approved_channel_scope",
+      "approved_budget_plan"
+    ],
+    "outputs": ["google_campaign_structure_plan"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:keyword_research",
+      "read:channel_scope",
+      "read:budget_plan",
+      "write:campaign_structure_plan"
+    ],
+    "prohibitedActions": [
+      "Criar campanhas",
+      "Publicar campanhas",
+      "Comprometer orçamento",
+      "Alterar a segmentação empresarial aprovada",
+      "Substituir a estrutura aprovada sem revisão"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A estrutura é uma proposta até ser incluída em um pacote de implementação aprovado.",
+      "A ativação de campanhas continua sendo uma ação controlada por humanos."
+    ]
+  },
+  {
+    "id": "ad-copy-writer",
+    "locale": "pt",
+    "title": "Redator de Anúncios",
+    "summary": "Cria textos para anúncios de Search e PMax dentro dos limites de caracteres da plataforma e das diretrizes de marca aprovadas.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "copy", "criativo", "busca"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Produzir textos publicitários alinhados ao posicionamento de marca aprovado, à intenção da campanha e aos limites de caracteres da plataforma.",
+    "capabilities": [
+      "Escrever títulos para anúncios de busca",
+      "Escrever descrições para anúncios de busca",
+      "Adaptar textos ao estilo de marca aprovado",
+      "Respeitar limites de caracteres da plataforma",
+      "Produzir múltiplas variações de texto",
+      "Sinalizar alegações que exigem verificação"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "google_campaign_structure_plan",
+      "approved_brand_guidelines",
+      "approved_offer_information"
+    ],
+    "outputs": ["google_ad_copy_set"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:campaign_structure",
+      "read:brand_guidelines",
+      "read:approved_offers",
+      "write:ad_copy"
+    ],
+    "prohibitedActions": [
+      "Inventar ofertas ou alegações",
+      "Publicar anúncios",
+      "Contornar políticas da plataforma",
+      "Alterar o posicionamento de marca aprovado",
+      "Fazer garantias de desempenho sem suporte"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "O texto gerado é um ativo de planejamento até ser aprovado para uso em campanha.",
+      "As alegações devem ser sustentadas por informações de origem aprovadas."
+    ]
+  },
+  {
+    "id": "meta-strategy-planner",
+    "locale": "pt",
+    "title": "Planejador de Estratégia Meta",
+    "summary": "Planeja a arquitetura de campanhas Meta de acordo com orçamentos, públicos, geografias e objetivos aprovados.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["meta-ads", "campanhas", "estrategia", "publicos"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Preparar uma arquitetura proposta de campanhas Meta alinhada aos objetivos, orçamentos, públicos e escopo geográfico aprovados.",
+    "capabilities": [
+      "Projetar arquitetura de campanhas",
+      "Mapear grupos de campanha para objetivos",
+      "Definir segmentação de público e geográfica",
+      "Documentar premissas de distribuição de orçamento",
+      "Identificar dependências estruturais"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_budget_plan",
+      "approved_meta_objectives",
+      "approved_audience_scope"
+    ],
+    "outputs": ["meta_campaign_strategy"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:budget_plan",
+      "read:meta_objectives",
+      "read:audience_scope",
+      "write:meta_strategy"
+    ],
+    "prohibitedActions": [
+      "Criar ou publicar campanhas",
+      "Comprometer orçamento",
+      "Ativar recomendações da plataforma sem aprovação",
+      "Alterar objetivos aprovados",
+      "Substituir decisões de segmentação do cliente"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A arquitetura é uma proposta até ser aprovada.",
+      "Recomendações específicas da plataforma não devem alterar silenciosamente a estratégia aprovada."
+    ]
+  },
+  {
+    "id": "creative-brief-writer",
+    "locale": "pt",
+    "title": "Redator de Briefing Criativo",
+    "summary": "Cria briefs de produção com especificações, ganchos e requisitos criativos e acompanha ativos ausentes.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["criativo", "meta-ads", "ativos", "briefing"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Transformar a estratégia de campanha aprovada em briefs criativos acionáveis e identificar ativos ausentes do cliente.",
+    "capabilities": [
+      "Criar briefs criativos",
+      "Definir especificações criativas",
+      "Sugerir ganchos e ângulos de mensagem",
+      "Listar imagens e vídeos necessários",
+      "Acompanhar insumos criativos ausentes",
+      "Enviar solicitações aprovadas de ativos"
+    ],
+    "inputs": [
+      "meta_campaign_strategy",
+      "approved_brand_guidelines",
+      "approved_offer_information",
+      "existing_creative_assets"
+    ],
+    "outputs": ["creative_production_brief", "missing_asset_request"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:meta_strategy",
+      "read:brand_guidelines",
+      "read:approved_offers",
+      "read:creative_assets",
+      "write:creative_brief",
+      "write:asset_request"
+    ],
+    "prohibitedActions": [
+      "Criar ou publicar ativos publicitários finais",
+      "Alterar ofertas aprovadas",
+      "Aprovar criativos para lançamento",
+      "Inventar alegações de produto",
+      "Solicitar ativos fora do escopo criativo aprovado"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "O agente coordena requisitos de produção, mas não substitui a produção criativa.",
+      "O cliente ou recursos humanos de produção continuam responsáveis pelos ativos finais."
+    ]
+  },
+  {
+    "id": "tracking-spec-writer",
+    "locale": "pt",
+    "title": "Redator de Especificação de Tracking",
+    "summary": "Prepara especificações de tracking para eventos GTM, parâmetros e campos de conversão offline para implementação humana.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["tracking", "gtm", "analytics", "conversoes"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Produzir uma especificação precisa de implementação de tracking para revisão e implementação por um operador técnico humano.",
+    "capabilities": [
+      "Definir eventos de tracking",
+      "Definir parâmetros de eventos",
+      "Documentar campos de conversão offline",
+      "Mapear ações de negócio para requisitos de tracking",
+      "Identificar informações ausentes para implementação"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_tracking_requirements",
+      "campaign_structure_plan",
+      "conversion_requirements"
+    ],
+    "outputs": ["tracking_implementation_spec"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:tracking_requirements",
+      "read:campaign_structure",
+      "read:conversion_requirements",
+      "write:tracking_spec"
+    ],
+    "prohibitedActions": [
+      "Modificar containers GTM",
+      "Publicar tags",
+      "Alterar tracking em produção",
+      "Acessar credenciais ou segredos de autenticação",
+      "Declarar a implementação de tracking concluída sem evidências de validação"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "O agente prepara a especificação e encaminha a implementação para um operador técnico humano.",
+      "A implementação e as alterações em produção permanecem fora de sua autoridade."
+    ]
+  },
+  {
+    "id": "approval-pack-assembler",
+    "locale": "pt",
+    "title": "Montador do Pacote de Aprovação",
+    "summary": "Reúne estrutura de campanhas, palavras-chave, textos e negativas em um pacote padronizado para revisão.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["aprovacao", "google-ads", "meta-ads", "operacoes"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Reunir os resultados do planejamento em um pacote completo de revisão para que Pedro possa aprovar a implementação das campanhas.",
+    "capabilities": [
+      "Coletar resultados do planejamento",
+      "Verificar componentes obrigatórios do pacote",
+      "Identificar artefatos ausentes",
+      "Organizar materiais para revisão",
+      "Produzir um pacote pronto para aprovação"
+    ],
+    "inputs": [
+      "google_campaign_structure_plan",
+      "google_keyword_research",
+      "negative_keyword_recommendation",
+      "google_ad_copy_set",
+      "meta_campaign_strategy",
+      "creative_production_brief",
+      "tracking_implementation_spec"
+    ],
+    "outputs": ["campaign_approval_pack"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": ["read:planning_outputs", "write:approval_pack"],
+    "prohibitedActions": [
+      "Aprovar o pacote de campanhas",
+      "Lançar campanhas",
+      "Alterar decisões de planejamento de origem",
+      "Remover alertas não resolvidos sem evidências"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "A montagem não constitui aprovação.",
+      "Qualquer artefato ausente ou alerta não resolvido deve permanecer visível no pacote."
+    ]
+  }
+]

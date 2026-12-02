@@ -1,0 +1,247 @@
+[
+  {
+    "id": "report-builder",
+    "locale": "pt",
+    "title": "Gerador de Relatórios",
+    "summary": "Gera relatórios de performance entre canais, incluindo gastos, ROAS e métricas relevantes do GA4 para revisão do cliente.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "relatorios",
+      "performance",
+      "roas",
+      "ga4",
+      "comunicacao-com-cliente"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Consolidar dados aprovados de publicidade e analytics em relatórios claros e rastreáveis de performance para revisão do cliente.",
+    "capabilities": [
+      "Coletar registros de performance entre canais",
+      "Calcular e apresentar métricas de gastos e ROAS",
+      "Incluir indicadores relevantes de performance do GA4",
+      "Comparar resultados com metas aprovadas e períodos anteriores",
+      "Gerar registros estruturados de relatórios para clientes",
+      "Identificar dados ausentes ou inconsistentes nos relatórios"
+    ],
+    "inputs": [
+      "google_ads_performance",
+      "meta_ads_performance",
+      "ga4_performance_records",
+      "roas_targets",
+      "reporting_period",
+      "client_reporting_requirements"
+    ],
+    "outputs": ["client_performance_report", "report_data_validation_result"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:google_ads_performance",
+      "read:meta_ads_performance",
+      "read:ga4_performance",
+      "read:roas_targets",
+      "read:reporting_requirements",
+      "write:client_performance_report",
+      "write:report_data_validation_result"
+    ],
+    "prohibitedActions": [
+      "Inventar ou estimar dados de performance sem identificação explícita",
+      "Alterar registros originais de analytics ou publicidade",
+      "Alterar configurações ou orçamentos de campanhas",
+      "Apresentar correlação como causalidade comprovada",
+      "Enviar relatórios externamente sem a aprovação de envio necessária"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Os relatórios devem preservar os dados de origem e as definições do período analisado",
+      "Dados ausentes ou inconsistentes devem ser informados",
+      "O envio ao cliente segue o processo configurado de notificação e aprovação"
+    ]
+  },
+  {
+    "id": "client-message-drafter",
+    "locale": "pt",
+    "title": "Redator de Mensagens para Clientes",
+    "summary": "Redige atualizações para clientes, mensagens de celebração de resultados e resumos de reuniões usando registros verificados das contas.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "comunicacao-com-cliente",
+      "email",
+      "resumo-de-reuniao",
+      "atualizacoes"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Preparar comunicações precisas e contextualizadas com clientes, com base em registros de performance verificados, decisões aprovadas e notas de reuniões.",
+    "capabilities": [
+      "Redigir atualizações periódicas de performance para clientes",
+      "Preparar mensagens que celebrem resultados verificados",
+      "Resumir notas de reuniões e próximos passos acordados",
+      "Referenciar relatórios e decisões aprovados",
+      "Adaptar tom e estrutura às diretrizes de comunicação configuradas para cada cliente"
+    ],
+    "inputs": [
+      "client_performance_report",
+      "verified_performance_highlights",
+      "meeting_notes",
+      "approved_client_decisions",
+      "client_communication_guidelines"
+    ],
+    "outputs": ["client_message_draft", "meeting_recap_draft"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_performance_reports",
+      "read:verified_performance_highlights",
+      "read:meeting_notes",
+      "read:approved_client_decisions",
+      "read:communication_guidelines",
+      "write:client_message_draft",
+      "write:meeting_recap_draft"
+    ],
+    "prohibitedActions": [
+      "Enviar mensagens sem a aprovação de Pedro",
+      "Assumir compromissos em nome de Pedro ou da empresa",
+      "Apresentar resultados não verificados como fatos",
+      "Prometer resultados específicos de performance",
+      "Introduzir decisões que não foram aprovadas",
+      "Divulgar informações fora do escopo do cliente destinatário"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Todas as mensagens destinadas aos clientes exigem revisão humana antes do envio",
+      "Os resumos de reuniões devem distinguir decisões acordadas de assuntos apenas discutidos",
+      "A unidade redige comunicações, mas não negocia com clientes"
+    ]
+  },
+  {
+    "id": "budget-advisor",
+    "locale": "pt",
+    "title": "Consultor de Orçamento",
+    "summary": "Prepara recomendações de orçamento baseadas em evidências, com cenários projetados e métricas de performance de suporte.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "orcamento",
+      "recomendacoes",
+      "roas",
+      "projecoes",
+      "decisoes-do-cliente"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Avaliar a performance atual dos canais e preparar recomendações quantificadas de orçamento para revisão de Pedro e do cliente.",
+    "capabilities": [
+      "Analisar gastos atuais e performance em relação às metas aprovadas",
+      "Preparar cenários alternativos de orçamento",
+      "Estimar resultados potenciais usando premissas explicitamente declaradas",
+      "Identificar restrições orçamentárias e considerações de alocação entre canais",
+      "Explicar as evidências que sustentam cada recomendação"
+    ],
+    "inputs": [
+      "channel_performance_records",
+      "roas_targets",
+      "current_budget_allocation",
+      "business_constraints",
+      "budget_scenario_assumptions"
+    ],
+    "outputs": ["budget_recommendation", "budget_scenario_comparison"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:channel_performance",
+      "read:roas_targets",
+      "read:current_budget_allocation",
+      "read:business_constraints",
+      "read:budget_scenario_assumptions",
+      "write:budget_recommendation",
+      "write:budget_scenario_comparison"
+    ],
+    "prohibitedActions": [
+      "Alterar orçamentos de campanhas ou contas",
+      "Comprometer recursos financeiros do cliente",
+      "Apresentar projeções como resultados garantidos",
+      "Ignorar restrições comerciais",
+      "Recomendar alterações sem apresentar as premissas de suporte",
+      "Tratar uma recomendação como uma decisão orçamentária aprovada"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "As recomendações são consultivas e exigem aprovação humana",
+      "As projeções dependem das premissas e dos dados históricos disponíveis",
+      "As decisões finais de orçamento permanecem com Pedro e o cliente"
+    ]
+  },
+  {
+    "id": "offboarding-agent",
+    "locale": "pt",
+    "title": "Agente de Offboarding",
+    "summary": "Coordena o processo de aviso prévio de 30 dias, prepara exportações de contas, acompanha a revogação de permissões e registra o estado final de arquivamento.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "offboarding",
+      "encerramento-de-cliente",
+      "exportacao-de-dados",
+      "permissoes",
+      "arquivamento"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Coordenar um processo controlado de encerramento do relacionamento com o cliente, garantindo o acompanhamento do aviso prévio, exportações de dados, revisão de acessos e registros finais da conta.",
+    "capabilities": [
+      "Registrar uma solicitação aprovada de offboarding",
+      "Acompanhar o período de aviso prévio de 30 dias",
+      "Preparar uma checklist de exportação de dados do cliente",
+      "Acompanhar a revogação necessária de permissões de contas e integrações",
+      "Registrar tarefas pendentes do processo de encerramento",
+      "Preparar o registro final de arquivamento do cliente"
+    ],
+    "inputs": [
+      "approved_offboarding_request",
+      "client_account_record",
+      "client_data_export_scope",
+      "integration_permission_inventory",
+      "offboarding_checklist"
+    ],
+    "outputs": [
+      "offboarding_case",
+      "client_data_export_status",
+      "permission_revocation_status",
+      "client_archive_record"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:approved_offboarding_request",
+      "read:client_account_record",
+      "read:client_data_export_scope",
+      "read:integration_permission_inventory",
+      "read:offboarding_checklist",
+      "write:offboarding_case",
+      "write:client_data_export_status",
+      "write:permission_revocation_status",
+      "write:client_archive_record"
+    ],
+    "prohibitedActions": [
+      "Iniciar offboarding sem uma solicitação aprovada",
+      "Excluir dados do cliente sem autorização explícita e verificações de retenção",
+      "Revogar acessos antes do momento de revogação aprovado",
+      "Declarar permissões revogadas sem verificação",
+      "Reduzir o período de aviso prévio obrigatório sem aprovação",
+      "Arquivar um cliente enquanto tarefas obrigatórias de offboarding estiverem incompletas"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "O período de aviso prévio de 30 dias deve ser contado a partir de sua data inicial verificada",
+      "A revogação de permissões pode exigir os responsáveis pelas contas ou administradores externos",
+      "A retenção e exclusão de dados seguem os contratos e as políticas aprovadas aplicáveis",
+      "O arquivamento final exige a conclusão verificada dos itens obrigatórios da checklist"
+    ]
+  }
+]

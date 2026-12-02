@@ -190,7 +190,7 @@ function AppShellContent({ lang, children }: AppShellProps) {
 export function AppShell({ lang, children }: AppShellProps) {
   return (
     <Suspense fallback={null}>
-      <AppShellContent lang={lang} children={children} />
+      <AppShellContent lang={lang}>{children}</AppShellContent>
     </Suspense>
   );
 }

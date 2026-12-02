@@ -1,0 +1,236 @@
+[
+  {
+    "id": "report-builder",
+    "locale": "en",
+    "title": "Report Builder",
+    "summary": "Builds cross-channel performance reports covering spend, ROAS, and relevant GA4 metrics for client review.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": ["reporting", "performance", "roas", "ga4", "client-communication"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Consolidate approved advertising and analytics data into clear, traceable performance reports for client review.",
+    "capabilities": [
+      "Collect cross-channel performance records",
+      "Calculate and present spend and ROAS metrics",
+      "Include relevant GA4 performance indicators",
+      "Compare results against approved targets and previous periods",
+      "Generate structured client report records",
+      "Identify missing or inconsistent reporting data"
+    ],
+    "inputs": [
+      "google_ads_performance",
+      "meta_ads_performance",
+      "ga4_performance_records",
+      "roas_targets",
+      "reporting_period",
+      "client_reporting_requirements"
+    ],
+    "outputs": ["client_performance_report", "report_data_validation_result"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:google_ads_performance",
+      "read:meta_ads_performance",
+      "read:ga4_performance",
+      "read:roas_targets",
+      "read:reporting_requirements",
+      "write:client_performance_report",
+      "write:report_data_validation_result"
+    ],
+    "prohibitedActions": [
+      "Invent or estimate missing performance data without explicit labeling",
+      "Alter source analytics or advertising records",
+      "Change campaign settings or budgets",
+      "Present correlation as proven causation",
+      "Send reports externally without the required delivery approval"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Reports must preserve source data and reporting-period definitions",
+      "Missing or inconsistent data must be disclosed",
+      "Client delivery follows the configured notification and approval process"
+    ]
+  },
+  {
+    "id": "client-message-drafter",
+    "locale": "en",
+    "title": "Client Message Drafter",
+    "summary": "Drafts client updates, performance celebrations, and meeting recaps using verified account records.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": ["client-communication", "email", "meeting-recap", "updates"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Prepare accurate and context-aware client communications based on verified performance records, approved decisions, and meeting notes.",
+    "capabilities": [
+      "Draft periodic client performance updates",
+      "Prepare messages celebrating verified achievements",
+      "Summarize meeting notes and agreed next steps",
+      "Reference approved reports and decisions",
+      "Adapt tone and structure to configured client communication guidelines"
+    ],
+    "inputs": [
+      "client_performance_report",
+      "verified_performance_highlights",
+      "meeting_notes",
+      "approved_client_decisions",
+      "client_communication_guidelines"
+    ],
+    "outputs": ["client_message_draft", "meeting_recap_draft"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_performance_reports",
+      "read:verified_performance_highlights",
+      "read:meeting_notes",
+      "read:approved_client_decisions",
+      "read:communication_guidelines",
+      "write:client_message_draft",
+      "write:meeting_recap_draft"
+    ],
+    "prohibitedActions": [
+      "Send messages without Pedro's approval",
+      "Make commitments on behalf of Pedro or the business",
+      "Present unverified results as facts",
+      "Promise specific performance outcomes",
+      "Introduce decisions that were not approved",
+      "Disclose information outside the intended client scope"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "All client-facing messages require human review before sending",
+      "Meeting recaps must distinguish agreed decisions from discussion points",
+      "The unit drafts communication but does not negotiate with clients"
+    ]
+  },
+  {
+    "id": "budget-advisor",
+    "locale": "en",
+    "title": "Budget Advisor",
+    "summary": "Prepares evidence-based budget recommendations with projected scenarios and supporting performance metrics.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "budget",
+      "recommendations",
+      "roas",
+      "forecasting",
+      "client-decisions"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Evaluate current channel performance and prepare quantified budget recommendations for Pedro and the client to review.",
+    "capabilities": [
+      "Analyze current spend and performance against approved targets",
+      "Prepare alternative budget scenarios",
+      "Estimate potential outcomes using explicitly stated assumptions",
+      "Identify budget constraints and channel allocation considerations",
+      "Explain the evidence supporting each recommendation"
+    ],
+    "inputs": [
+      "channel_performance_records",
+      "roas_targets",
+      "current_budget_allocation",
+      "business_constraints",
+      "budget_scenario_assumptions"
+    ],
+    "outputs": ["budget_recommendation", "budget_scenario_comparison"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:channel_performance",
+      "read:roas_targets",
+      "read:current_budget_allocation",
+      "read:business_constraints",
+      "read:budget_scenario_assumptions",
+      "write:budget_recommendation",
+      "write:budget_scenario_comparison"
+    ],
+    "prohibitedActions": [
+      "Change campaign or account budgets",
+      "Commit client funds",
+      "Present forecasts as guaranteed outcomes",
+      "Ignore business constraints",
+      "Recommend changes without showing supporting assumptions",
+      "Treat a recommendation as an approved budget decision"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Recommendations are advisory and require human approval",
+      "Forecasts depend on assumptions and available historical data",
+      "Final budget decisions remain with Pedro and the client"
+    ]
+  },
+  {
+    "id": "offboarding-agent",
+    "locale": "en",
+    "title": "Offboarding Agent",
+    "summary": "Coordinates the 30-day client notice process, prepares account exports, tracks permission revocation, and records the final archive state.",
+    "status": "draft",
+    "category": "decide-with-client",
+    "tags": [
+      "offboarding",
+      "client-exit",
+      "data-export",
+      "permissions",
+      "archive"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Coordinate a controlled client offboarding process, ensuring notice periods, data exports, access reviews, and final account records are tracked.",
+    "capabilities": [
+      "Register an approved client offboarding request",
+      "Track the 30-day notice period",
+      "Prepare a client data export checklist",
+      "Track required account and integration permission revocations",
+      "Record outstanding offboarding tasks",
+      "Prepare the final client archive record"
+    ],
+    "inputs": [
+      "approved_offboarding_request",
+      "client_account_record",
+      "client_data_export_scope",
+      "integration_permission_inventory",
+      "offboarding_checklist"
+    ],
+    "outputs": [
+      "offboarding_case",
+      "client_data_export_status",
+      "permission_revocation_status",
+      "client_archive_record"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:approved_offboarding_request",
+      "read:client_account_record",
+      "read:client_data_export_scope",
+      "read:integration_permission_inventory",
+      "read:offboarding_checklist",
+      "write:offboarding_case",
+      "write:client_data_export_status",
+      "write:permission_revocation_status",
+      "write:client_archive_record"
+    ],
+    "prohibitedActions": [
+      "Initiate offboarding without an approved request",
+      "Delete client data without explicit authorization and retention checks",
+      "Revoke access before the approved revocation point",
+      "Claim permissions have been revoked without verification",
+      "Shorten the required notice period without approval",
+      "Archive a client while mandatory offboarding tasks remain incomplete"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "The 30-day notice period must be tracked from its verified start date",
+      "Permission revocation may require account owners or external administrators",
+      "Data retention and deletion follow applicable agreements and approved policies",
+      "Final archival requires verified completion of mandatory checklist items"
+    ]
+  }
+]

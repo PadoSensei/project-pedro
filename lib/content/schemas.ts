@@ -48,6 +48,8 @@ export const autonomyLevelSchema = z.enum([
   "autonomous",
 ]);
 
+export const autonomyCodeSchema = z.enum(["A", "B", "C", "D"]);
+
 export const agentSchema = baseContentSchema
   .extend({
     purpose: nonEmptyString,
@@ -62,11 +64,14 @@ export const agentSchema = baseContentSchema
     limitations: stringArray.optional(),
     integrationRefs: stringArray.optional(),
     relatedIds: stringArray.optional(),
+    autonomyCode: autonomyCodeSchema,
   })
   .strict();
 
 // Operational rules
 export const ruleEnforcementSchema = z.enum(["must", "should", "may"]);
+
+export type AutonomyCode = z.infer<typeof autonomyCodeSchema>;
 
 export const operationalRuleSchema = baseContentSchema
   .extend({

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "google-campaign-builder",
+    "locale": "pt",
+    "title": "Construtor de Campanhas Google",
+    "summary": "Constrói estruturas aprovadas de campanhas Google em estado pausado ou prepara planilhas para importação no Google Ads Editor.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["google-ads", "campanhas", "build", "lancamento"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Transformar um pacote aprovado de campanhas Google em uma estrutura pausada ou em um artefato validado para importação no Google Ads Editor.",
+    "capabilities": [
+      "Ler estruturas de campanhas aprovadas",
+      "Construir entidades de campanha",
+      "Aplicar nomenclaturas aprovadas",
+      "Preparar planilhas para Google Ads Editor",
+      "Validar campos obrigatórios antes do encaminhamento"
+    ],
+    "inputs": [
+      "campaign_approval_pack",
+      "approved_google_campaign_structure",
+      "approved_google_ad_copy",
+      "approved_negative_keywords",
+      "approved_tracking_spec"
+    ],
+    "outputs": ["google_campaign_build", "google_ads_editor_sheet"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:campaign_approval_pack",
+      "read:google_campaign_structure",
+      "read:approved_ad_copy",
+      "read:approved_negative_keywords",
+      "read:tracking_spec",
+      "write:google_campaign_build"
+    ],
+    "prohibitedActions": [
+      "Ativar campanhas",
+      "Habilitar campanhas sem aprovação explícita",
+      "Alterar orçamentos aprovados",
+      "Alterar segmentação ou estrutura aprovadas",
+      "Ignorar o registro de aprovação"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "As campanhas devem permanecer pausadas, salvo quando existir uma ação de ativação aprovada separadamente.",
+      "O agente não substitui a etapa final de ativação humana."
+    ]
+  },
+  {
+    "id": "meta-campaign-builder",
+    "locale": "pt",
+    "title": "Construtor de Campanhas Meta",
+    "summary": "Constrói estruturas aprovadas de campanhas Meta e suas nomenclaturas sem ativar campanhas de forma independente.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["meta-ads", "campanhas", "build", "lancamento"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Transformar uma estratégia Meta aprovada na estrutura definida de campanhas, conjuntos e anúncios, preservando as configurações aprovadas.",
+    "capabilities": [
+      "Ler estratégia Meta aprovada",
+      "Construir estruturas de campanha",
+      "Aplicar nomenclaturas aprovadas",
+      "Aplicar públicos e orçamentos aprovados",
+      "Validar campos obrigatórios da construção"
+    ],
+    "inputs": [
+      "campaign_approval_pack",
+      "approved_meta_campaign_strategy",
+      "approved_audience_scope",
+      "approved_budget_plan",
+      "approved_creative_assets"
+    ],
+    "outputs": ["meta_campaign_build"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:campaign_approval_pack",
+      "read:meta_strategy",
+      "read:audience_scope",
+      "read:budget_plan",
+      "read:creative_assets",
+      "write:meta_campaign_build"
+    ],
+    "prohibitedActions": [
+      "Publicar campanhas sem aprovação explícita",
+      "Ativar Advantage+ ou outras recomendações da plataforma fora da estratégia aprovada",
+      "Alterar orçamentos aprovados",
+      "Alterar segmentação aprovada",
+      "Modificar requisitos criativos aprovados"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "O construtor prepara a estrutura aprovada, mas não realiza a ativação final.",
+      "Recomendações da plataforma não devem alterar silenciosamente a configuração aprovada."
+    ]
+  },
+  {
+    "id": "audience-builder",
+    "locale": "pt",
+    "title": "Construtor de Públicos",
+    "summary": "Constrói ativos aprovados de públicos de vídeo, customer match e sinais de público para Performance Max.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["publicos", "google-ads", "meta-ads", "remarketing"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Preparar ativos de público a partir de fontes e definições de público aprovadas para utilização nas construções de campanha.",
+    "capabilities": [
+      "Construir definições de públicos de vídeo",
+      "Preparar entradas de customer match",
+      "Preparar sinais de público para Performance Max",
+      "Validar requisitos das fontes de público",
+      "Acompanhar o status da construção de públicos"
+    ],
+    "inputs": [
+      "approved_audience_scope",
+      "customer_match_source",
+      "video_engagement_source",
+      "pmax_signal_definition"
+    ],
+    "outputs": ["audience_build", "audience_build_status"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:audience_scope",
+      "read:customer_match_source",
+      "read:video_engagement_source",
+      "read:pmax_signal_definition",
+      "write:audience_build"
+    ],
+    "prohibitedActions": [
+      "Usar dados de clientes não aprovados",
+      "Enviar dados fora de uma definição de público aprovada",
+      "Alterar regras de elegibilidade do público",
+      "Compartilhar dados de clientes com sistemas não autorizados",
+      "Ativar campanhas"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "A construção de públicos deve utilizar fontes e definições aprovadas.",
+      "O agente não autoriza a fonte dos dados nem a ativação das campanhas."
+    ]
+  },
+  {
+    "id": "pre-launch-checker",
+    "locale": "pt",
+    "title": "Verificador Pré-lançamento",
+    "summary": "Audita as construções de campanhas contra o pacote aprovado antes da ativação humana.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["qa", "pre-lancamento", "google-ads", "meta-ads"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Verificar se as construções de campanha correspondem às URLs, orçamentos, negativas, requisitos de tracking e demais critérios de lançamento aprovados.",
+    "capabilities": [
+      "Comparar construções de campanha com registros de aprovação",
+      "Validar URLs",
+      "Validar orçamentos",
+      "Validar palavras-chave negativas",
+      "Validar requisitos de tracking",
+      "Produzir verificações determinísticas de lançamento"
+    ],
+    "inputs": [
+      "google_campaign_build",
+      "meta_campaign_build",
+      "campaign_approval_pack",
+      "approved_tracking_spec"
+    ],
+    "outputs": ["pre_launch_check_result"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:google_campaign_build",
+      "read:meta_campaign_build",
+      "read:campaign_approval_pack",
+      "read:tracking_spec",
+      "write:pre_launch_check"
+    ],
+    "prohibitedActions": [
+      "Ativar campanhas",
+      "Modificar configurações para fazer uma verificação reprovada passar",
+      "Ignorar requisitos de aprovação",
+      "Ocultar verificações críticas não resolvidas",
+      "Declarar prontidão sem evidências"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Uma verificação reprovada deve permanecer visível até ser corrigida e validada novamente.",
+      "A ativação final da campanha continua sendo uma ação humana."
+    ]
+  },
+  {
+    "id": "tracking-validator",
+    "locale": "pt",
+    "title": "Validador de Tracking",
+    "summary": "Valida o fluxo de dados de conversão e a saúde das tags alguns dias após o lançamento e encaminha falhas.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["tracking", "validacao", "conversoes", "gtm"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Verificar se as implementações de tracking aprovadas estão produzindo os sinais esperados de conversão e saúde das tags após o lançamento.",
+    "capabilities": [
+      "Verificar fluxo de dados de conversão",
+      "Verificar indicadores de saúde das tags",
+      "Comparar eventos esperados e observados",
+      "Identificar sinais de conversão ausentes",
+      "Produzir resultados de validação baseados em evidências",
+      "Encaminhar falhas de tracking não resolvidas"
+    ],
+    "inputs": [
+      "approved_tracking_spec",
+      "post_launch_tracking_data",
+      "conversion_validation_requirements"
+    ],
+    "outputs": ["tracking_validation_result", "tracking_incident_record"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:tracking_spec",
+      "read:tracking_data",
+      "read:conversion_requirements",
+      "write:tracking_validation",
+      "write:tracking_incident"
+    ],
+    "prohibitedActions": [
+      "Modificar tags em produção",
+      "Alterar definições de conversão",
+      "Alterar configurações de campanha para ocultar falhas de tracking",
+      "Declarar tracking saudável sem evidências",
+      "Acessar segredos de autenticação"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "O validador diagnostica e reporta o estado do tracking, mas não implementa correções técnicas.",
+      "A correção técnica permanece com o operador humano responsável."
+    ]
+  }
+]

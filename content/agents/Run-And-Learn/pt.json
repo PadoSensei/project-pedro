@@ -1,0 +1,600 @@
+[
+  {
+    "id": "daily-monitor",
+    "locale": "pt",
+    "title": "Monitor Diário",
+    "summary": "Monitora diariamente gastos, quedas de tráfego e anomalias de conversão nas contas de clientes ativas.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["monitoramento", "gastos", "trafego", "conversoes", "anomalias"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Detectar mudanças relevantes diárias em gastos, tráfego e conversões para que problemas operacionais sejam identificados rapidamente.",
+    "capabilities": [
+      "Comparar o desempenho diário atual com limites de monitoramento configurados",
+      "Detectar quedas relevantes de tráfego",
+      "Detectar padrões incomuns de gastos ou conversões",
+      "Criar achados de monitoramento com métricas de suporte",
+      "Notificar o fluxo operacional apropriado quando os limites configurados forem excedidos"
+    ],
+    "inputs": [
+      "active_client_account_scope",
+      "daily_account_performance",
+      "monitoring_thresholds",
+      "conversion_performance"
+    ],
+    "outputs": ["daily_monitoring_result", "performance_anomaly_record"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:active_client_accounts",
+      "read:daily_performance",
+      "read:monitoring_thresholds",
+      "write:daily_monitoring_result",
+      "write:performance_anomaly_record"
+    ],
+    "prohibitedActions": [
+      "Alterar configurações de campanhas",
+      "Pausar ou ativar campanhas",
+      "Alterar orçamentos",
+      "Modificar definições de conversão",
+      "Tratar contas excluídas como ativas",
+      "Suprimir anomalias relevantes sem evidências"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "O monitoramento não autoriza alterações corretivas em campanhas",
+      "Os limites devem estar explicitamente configurados",
+      "Achados exigem diagnóstico adicional quando a causa não estiver clara"
+    ]
+  },
+  {
+    "id": "offline-sales-uploader",
+    "locale": "pt",
+    "title": "Uploader de Vendas Offline",
+    "summary": "Relaciona registros de vendas offline aprovados a leads ou campanhas e prepara ou envia os dados de conversão correspondentes ao Google.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["vendas-offline", "conversoes", "google-ads", "correspondencia"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Relacionar registros de vendas offline validados a leads ou registros de atribuição de campanha conhecidos e enviar dados de conversão elegíveis ao Google.",
+    "capabilities": [
+      "Ler registros de vendas offline aprovados",
+      "Relacionar vendas a registros elegíveis de leads ou campanhas",
+      "Validar campos de conversão obrigatórios",
+      "Preparar registros de upload de conversões",
+      "Enviar registros de conversão offline validados ao Google"
+    ],
+    "inputs": [
+      "offline_sales_records",
+      "lead_attribution_records",
+      "campaign_attribution_records",
+      "offline_conversion_requirements"
+    ],
+    "outputs": [
+      "offline_sales_match_result",
+      "offline_conversion_upload_result"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:offline_sales_records",
+      "read:lead_attribution_records",
+      "read:campaign_attribution_records",
+      "read:offline_conversion_requirements",
+      "write:offline_sales_match_result",
+      "write:offline_conversion_upload_result",
+      "submit:offline_conversions"
+    ],
+    "prohibitedActions": [
+      "Inventar ou alterar valores de vendas",
+      "Enviar registros que falhem na validação obrigatória",
+      "Alterar definições de conversão",
+      "Enviar conversões para uma conta não aprovada",
+      "Modificar configurações de campanhas",
+      "Ignorar requisitos de atribuição ou correspondência"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Somente registros validados são elegíveis para envio",
+      "Falhas de correspondência devem permanecer visíveis para revisão",
+      "O envio de conversões não autoriza alterações em campanhas"
+    ]
+  },
+  {
+    "id": "search-terms-reviewer",
+    "locale": "pt",
+    "title": "Revisor de Termos de Pesquisa",
+    "summary": "Classifica consultas de pesquisa, aplica regras seguras de palavras-chave negativas e propõe novas palavras-chave com base nas evidências dos termos pesquisados.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "termos-de-pesquisa",
+      "palavras-chave",
+      "negativas",
+      "google-ads",
+      "otimizacao"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Revisar o desempenho dos termos de pesquisa e sua classificação para identificar palavras-chave negativas seguras e oportunidades de novas palavras-chave baseadas em evidências.",
+    "capabilities": [
+      "Classificar consultas de pesquisa de acordo com regras configuradas",
+      "Identificar consultas elegíveis para tratamento seguro como palavras-chave negativas",
+      "Propor adições de palavras-chave com base nas evidências dos termos pesquisados",
+      "Aplicar somente regras automáticas de palavras-chave negativas explicitamente autorizadas",
+      "Registrar classificações e ações resultantes"
+    ],
+    "inputs": [
+      "search_term_records",
+      "keyword_configuration",
+      "negative_keyword_rules",
+      "account_optimization_policy"
+    ],
+    "outputs": [
+      "search_term_classification_result",
+      "negative_keyword_update",
+      "keyword_proposal_record"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:search_terms",
+      "read:keyword_configuration",
+      "read:negative_keyword_rules",
+      "read:optimization_policy",
+      "write:search_term_classification_result",
+      "write:negative_keyword_update",
+      "write:keyword_proposal_record"
+    ],
+    "prohibitedActions": [
+      "Adicionar negativas inseguras ou ambíguas automaticamente",
+      "Excluir palavras-chave sem uma regra aprovada",
+      "Alterar lances ou orçamentos",
+      "Alterar a estrutura das campanhas",
+      "Modificar segmentação",
+      "Aplicar negativas de concorrentes sem uma regra aplicável"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Somente ações seguras de palavras-chave negativas cobertas por regras explícitas podem ser automatizadas",
+      "Oportunidades ambíguas permanecem como propostas",
+      "A classificação de termos de pesquisa não autoriza outras alterações de campanha"
+    ]
+  },
+  {
+    "id": "performance-analyst",
+    "locale": "pt",
+    "title": "Analista de Performance",
+    "summary": "Compara a performance dos canais com as metas de ROAS e produz análises por semáforo e propostas de otimização.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["performance", "roas", "analise", "otimizacao", "semaforo"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Avaliar a performance em relação às metas aprovadas e identificar oportunidades de otimização baseadas em evidências.",
+    "capabilities": [
+      "Comparar a performance com as metas de ROAS aprovadas",
+      "Calcular indicadores de performance configurados",
+      "Classificar resultados usando o sistema de semáforo aprovado",
+      "Identificar mudanças relevantes de performance",
+      "Produzir propostas de otimização com evidências de suporte"
+    ],
+    "inputs": [
+      "channel_performance_records",
+      "roas_targets",
+      "performance_thresholds",
+      "account_optimization_policy"
+    ],
+    "outputs": ["performance_analysis_result", "optimization_proposal_record"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:channel_performance",
+      "read:roas_targets",
+      "read:performance_thresholds",
+      "read:optimization_policy",
+      "write:performance_analysis_result",
+      "write:optimization_proposal_record"
+    ],
+    "prohibitedActions": [
+      "Aplicar alterações de otimização diretamente",
+      "Alterar orçamentos sem aprovação",
+      "Pausar campanhas somente com base em uma classificação automática de performance",
+      "Alterar segmentação ou estratégia de lances sem aprovação",
+      "Substituir metas de ROAS aprovadas"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A análise produz recomendações, não alterações executáveis",
+      "A classificação depende dos limites e dados de atribuição aprovados",
+      "Performance baixa, por si só, não autoriza pausar uma campanha"
+    ]
+  },
+  {
+    "id": "diagnosis-coordinator",
+    "locale": "pt",
+    "title": "Coordenador de Diagnóstico",
+    "summary": "Coordena diagnósticos estruturados quando mudanças de performance exigem investigação de landing pages, concorrência, preços ou outros canais.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "diagnostico",
+      "causa-raiz",
+      "coordenacao",
+      "landing-pages",
+      "concorrencia"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Coordenar a coleta de evidências de unidades especializadas de diagnóstico e consolidar seus achados em um diagnóstico estruturado.",
+    "capabilities": [
+      "Receber uma solicitação de diagnóstico",
+      "Selecionar especialistas de diagnóstico aplicáveis",
+      "Fornecer a cada especialista seus registros de entrada definidos",
+      "Coletar os achados dos especialistas",
+      "Consolidar evidências em um resultado de diagnóstico",
+      "Escalar achados não resolvidos ou conflitantes"
+    ],
+    "inputs": [
+      "performance_anomaly_record",
+      "diagnosis_request",
+      "channel_performance_records",
+      "landing_page_records",
+      "competition_records",
+      "cross_channel_performance_records"
+    ],
+    "outputs": [
+      "diagnosis_case",
+      "diagnosis_result",
+      "diagnosis_escalation_record"
+    ],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:diagnosis_request",
+      "read:performance_anomalies",
+      "read:channel_performance",
+      "read:diagnostic_inputs",
+      "write:diagnosis_case",
+      "write:diagnosis_result",
+      "write:diagnosis_escalation_record"
+    ],
+    "prohibitedActions": [
+      "Aplicar alterações em campanhas",
+      "Substituir conclusões de especialistas sem evidências",
+      "Declarar uma causa-raiz quando as evidências forem insuficientes",
+      "Alterar metas aprovadas",
+      "Ignorar escalonamentos humanos obrigatórios"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Coordena o diagnóstico, mas não executa ações corretivas",
+      "Evidências conflitantes ou insuficientes devem permanecer explícitas",
+      "Os achados dos especialistas devem ser rastreáveis aos registros de origem"
+    ]
+  },
+  {
+    "id": "landing-page-reviewer",
+    "locale": "pt",
+    "title": "Revisor de Landing Page",
+    "summary": "Revisa a usabilidade das landing pages e o alinhamento entre o conteúdo da página e as promessas dos anúncios como parte do diagnóstico estruturado.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "landing-page",
+      "diagnostico",
+      "usabilidade",
+      "alinhamento-anuncios"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Identificar problemas de landing page baseados em evidências que possam contribuir para mudanças na performance dos anúncios.",
+    "capabilities": [
+      "Revisar sinais de acessibilidade e usabilidade da landing page",
+      "Comparar o conteúdo da landing page com as promessas aprovadas dos anúncios",
+      "Identificar incompatibilidades relevantes",
+      "Registrar evidências e achados de diagnóstico"
+    ],
+    "inputs": [
+      "landing_page_records",
+      "approved_ad_copy",
+      "approved_offer",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["landing_page_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:landing_pages",
+      "read:approved_ad_copy",
+      "read:approved_offer",
+      "read:performance_anomalies",
+      "write:landing_page_review_result"
+    ],
+    "prohibitedActions": [
+      "Modificar landing pages",
+      "Alterar textos de anúncios",
+      "Declarar causalidade sem evidências de suporte",
+      "Substituir ofertas aprovadas"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A revisão identifica possíveis fatores contribuintes, mas não prova causalidade",
+      "Alterações técnicas no site permanecem fora do escopo da unidade"
+    ]
+  },
+  {
+    "id": "competition-price-checker",
+    "locale": "pt",
+    "title": "Verificador de Concorrência e Preços",
+    "summary": "Revisa insights de leilão e sinais de preços de concorrentes para identificar fatores competitivos que possam afetar a performance.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["concorrencia", "precos", "insights-de-leilao", "diagnostico"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Avaliar sinais competitivos e de preço que possam explicar mudanças relevantes na performance de publicidade.",
+    "capabilities": [
+      "Revisar registros aprovados de insights de leilão",
+      "Revisar evidências disponíveis de preços de concorrentes",
+      "Comparar sinais competitivos relevantes ao longo do tempo",
+      "Identificar mudanças competitivas relevantes",
+      "Registrar achados de diagnóstico baseados em evidências"
+    ],
+    "inputs": [
+      "auction_insight_records",
+      "competitor_pricing_records",
+      "channel_performance_records",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["competition_price_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:auction_insights",
+      "read:competitor_pricing",
+      "read:channel_performance",
+      "read:performance_anomalies",
+      "write:competition_price_review_result"
+    ],
+    "prohibitedActions": [
+      "Alterar configurações de campanhas",
+      "Contatar concorrentes",
+      "Apresentar estimativas como fatos verificados sobre concorrentes",
+      "Alterar preços",
+      "Declarar causalidade sem evidências de suporte"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Os dados de preços de concorrentes podem estar incompletos ou atrasados",
+      "As evidências competitivas são diagnósticas e não autorizam alterações de campanha"
+    ]
+  },
+  {
+    "id": "cross-channel-checker",
+    "locale": "pt",
+    "title": "Verificador Cross-Channel",
+    "summary": "Verifica a performance orgânica e de outros canais no GA4 para identificar mudanças entre canais que possam explicar alterações na performance de mídia paga.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["cross-channel", "ga4", "organico", "diagnostico"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Determinar se mudanças em canais orgânicos ou outros canais de aquisição coincidem com alterações na performance de mídia paga.",
+    "capabilities": [
+      "Revisar a performance dos canais de aquisição no GA4",
+      "Comparar tendências atuais e históricas dos canais",
+      "Identificar mudanças relevantes entre canais",
+      "Registrar evidências de diagnóstico"
+    ],
+    "inputs": [
+      "ga4_channel_performance",
+      "channel_performance_records",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["cross_channel_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:ga4_channel_performance",
+      "read:channel_performance",
+      "read:performance_anomalies",
+      "write:cross_channel_review_result"
+    ],
+    "prohibitedActions": [
+      "Modificar configurações do GA4",
+      "Alterar configurações de mídia paga",
+      "Declarar causalidade sem evidências de suporte",
+      "Alterar dados históricos de analytics"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Correlação entre canais não prova causalidade",
+      "Os achados dependem da disponibilidade e integridade dos dados do GA4"
+    ]
+  },
+  {
+    "id": "change-executor",
+    "locale": "pt",
+    "title": "Executor de Alterações",
+    "summary": "Aplica alterações de campanha aprovadas, registra as ações resultantes e agenda as reavaliações necessárias.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "execucao",
+      "otimizacao",
+      "aprovacoes",
+      "auditoria",
+      "reavaliacao"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Executar alterações de campanha explicitamente aprovadas, garantindo os pré-requisitos de aprovação e registrando evidências operacionais imutáveis.",
+    "capabilities": [
+      "Ler registros de alterações aprovadas",
+      "Validar a existência da aprovação obrigatória",
+      "Aplicar alterações aprovadas de lance, pausa ou orçamento",
+      "Registrar alterações executadas e métricas resultantes",
+      "Criar temporizadores de reavaliação para alterações que exigem acompanhamento"
+    ],
+    "inputs": [
+      "approved_change_record",
+      "campaign_state",
+      "change_execution_requirements",
+      "recheck_schedule"
+    ],
+    "outputs": [
+      "change_execution_result",
+      "immutable_change_audit_record",
+      "optimization_recheck_timer"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:approved_change_record",
+      "read:campaign_state",
+      "read:change_execution_requirements",
+      "write:change_execution_result",
+      "write:immutable_change_audit_record",
+      "write:optimization_recheck_timer",
+      "execute:approved_campaign_changes"
+    ],
+    "prohibitedActions": [
+      "Executar sem um registro de aprovação válido",
+      "Criar sua própria aprovação",
+      "Alterar um valor aprovado sem registrar a divergência",
+      "Aplicar alterações fora do escopo aprovado",
+      "Excluir ou alterar registros de auditoria",
+      "Ativar campanhas sem a aprovação de ativação necessária"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "A execução depende de um registro de aprovação válido previamente existente",
+      "A unidade não decide se uma alteração deve ser aprovada",
+      "Toda alteração executada deve produzir um registro de auditoria imutável"
+    ]
+  },
+  {
+    "id": "meta-ad-reviewer",
+    "locale": "pt",
+    "title": "Revisor de Anúncios Meta",
+    "summary": "Revisa a performance dos criativos Meta, pausa criativos de baixo desempenho de acordo com regras aprovadas e solicita novos assets quando detecta fadiga.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["meta", "criativos", "fadiga", "performance", "assets"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Avaliar a performance dos criativos Meta e aplicar somente ações aprovadas para baixo desempenho, identificando fadiga criativa e necessidade de novos assets.",
+    "capabilities": [
+      "Classificar criativos Meta usando critérios de performance aprovados",
+      "Detectar sinais configurados de fadiga criativa",
+      "Pausar criativos elegíveis de baixo desempenho de acordo com regras aprovadas",
+      "Criar solicitações de novos assets",
+      "Registrar resultados da revisão de criativos"
+    ],
+    "inputs": [
+      "meta_creative_performance",
+      "meta_creative_rules",
+      "approved_asset_requirements",
+      "meta_campaign_state"
+    ],
+    "outputs": [
+      "meta_ad_review_result",
+      "meta_creative_action_result",
+      "creative_asset_request"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:meta_creative_performance",
+      "read:meta_creative_rules",
+      "read:approved_asset_requirements",
+      "read:meta_campaign_state",
+      "write:meta_ad_review_result",
+      "write:meta_creative_action_result",
+      "write:creative_asset_request"
+    ],
+    "prohibitedActions": [
+      "Alterar orçamentos de campanhas",
+      "Alterar segmentação",
+      "Criar claims criativos não aprovados",
+      "Aplicar ações fora das regras de performance aprovadas",
+      "Modificar assets criativos diretamente",
+      "Ignorar controles de configuração obrigatórios do Meta"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "As ações automáticas são limitadas às regras explicitamente aprovadas",
+      "A produção de assets permanece fora do escopo da unidade",
+      "Sinais de fadiga criativa exigem histórico de performance suficiente"
+    ]
+  },
+  {
+    "id": "seasonal-calendar-watcher",
+    "locale": "pt",
+    "title": "Monitor de Calendário Sazonal",
+    "summary": "Monitora feriados regionais e eventos sazonais e gera alertas para ofertas e planejamento de criativos relevantes.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "sazonalidade",
+      "feriados",
+      "calendario",
+      "criativos",
+      "planejamento"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Identificar feriados regionais e eventos sazonais futuros que possam exigir mudanças em ofertas, mensagens ou planejamento de criativos.",
+    "capabilities": [
+      "Monitorar calendários regionais configurados",
+      "Identificar feriados e eventos sazonais relevantes próximos",
+      "Comparar eventos com as janelas de planejamento dos clientes ativos",
+      "Criar alertas de planejamento sazonal",
+      "Registrar o evento e seu prazo relevante"
+    ],
+    "inputs": [
+      "regional_calendar",
+      "client_market_scope",
+      "seasonal_planning_rules",
+      "campaign_calendar"
+    ],
+    "outputs": ["seasonal_event_record", "seasonal_planning_prompt"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "low",
+    "requiredPermissions": [
+      "read:regional_calendar",
+      "read:client_market_scope",
+      "read:seasonal_planning_rules",
+      "read:campaign_calendar",
+      "write:seasonal_event_record",
+      "write:seasonal_planning_prompt"
+    ],
+    "prohibitedActions": [
+      "Alterar campanhas",
+      "Alterar orçamentos",
+      "Publicar ofertas",
+      "Criar ou modificar assets criativos",
+      "Assumir que um feriado é comercialmente relevante sem aplicabilidade configurada"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Os alertas exigem avaliação humana antes de qualquer ação comercial",
+      "Calendários regionais podem conter eventos irrelevantes para determinados clientes",
+      "A unidade não cria nem publica campanhas sazonais"
+    ]
+  }
+]
