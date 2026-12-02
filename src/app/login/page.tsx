@@ -6,7 +6,12 @@ export default function LoginPage() {
     "use server";
     const password = formData.get("password");
 
-    if (password === process.env.APP_PASSWORD) {
+    // Pitfall check: Ensure APP_PASSWORD is configured in your environment variables
+    if (!process.env.APP_PASSWORD) {
+      console.error("APP_PASSWORD environment variable is not set.");
+    }
+
+    if (password && password === process.env.APP_PASSWORD) {
       const cookieStore = await cookies();
       cookieStore.set("smkt_auth", "true", {
         httpOnly: true,
@@ -14,7 +19,7 @@ export default function LoginPage() {
         maxAge: 60 * 60 * 24 * 30, // 30 days
         path: "/",
       });
-      redirect("/");
+      redirect("/en");
     }
   }
 
@@ -22,7 +27,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-50">
       <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-md border">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">Project Pedro</h1>
+          <h1 className="text-2xl font-bold">Project Surfer</h1>
           <p className="text-sm text-slate-500 mt-1">
             Acesso restrito à equipe
           </p>

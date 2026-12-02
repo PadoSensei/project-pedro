@@ -53,6 +53,7 @@ const workflow = {
   steps: [
     {
       id: "review",
+      sequence: 1,
       title: "Review campaign",
       description: "Check campaign settings",
       owner: "human" as const,
