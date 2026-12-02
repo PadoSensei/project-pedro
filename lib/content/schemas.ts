@@ -85,15 +85,37 @@ export const operationalRuleSchema = baseContentSchema
   })
   .strict();
 
-// Workflows
+export const workflowRelationshipTypeSchema = z.enum([
+  "handoff",
+  "dependency",
+  "decision",
+  "return",
+  "timer",
+  "external",
+]);
+
 export const workflowStepSchema = z.strictObject({
   id: nonEmptyString,
+  sequence: z.number().int().positive(),
   title: nonEmptyString,
   description: nonEmptyString,
   owner: z.enum(["human", "agent", "system"]),
+  agentIds: stringArray.optional(),
   inputs: stringArray,
   outputs: stringArray,
   requiresApproval: z.boolean(),
+  humanAction: nonEmptyString.optional(),
+  completionCriteria: stringArray.optional(),
+  timers: stringArray.optional(),
+});
+
+export const workflowRelationshipSchema = z.strictObject({
+  id: nonEmptyString,
+  type: workflowRelationshipTypeSchema,
+  from: nonEmptyString,
+  to: nonEmptyString,
+  label: nonEmptyString.optional(),
+  condition: nonEmptyString.optional(),
 });
 
 export const workflowSchema = baseContentSchema
@@ -101,6 +123,7 @@ export const workflowSchema = baseContentSchema
     trigger: nonEmptyString,
     prerequisites: stringArray,
     steps: z.array(workflowStepSchema).min(1),
+    relationships: z.array(workflowRelationshipSchema).optional(),
     expectedOutputs: stringArray,
     riskLevel: riskLevelSchema,
     integrationRefs: stringArray.optional(),
@@ -110,6 +133,7 @@ export const workflowSchema = baseContentSchema
   .strict()
   .superRefine((workflow, ctx) => {
     const stepIds = new Set<string>();
+    const relationshipIds = new Set<string>();
 
     workflow.steps.forEach((step, index) => {
       if (stepIds.has(step.id)) {
@@ -121,6 +145,50 @@ export const workflowSchema = baseContentSchema
       }
 
       stepIds.add(step.id);
+
+      if (step.agentIds) {
+        const agentIds = new Set<string>();
+
+        step.agentIds.forEach((agentId, agentIndex) => {
+          if (agentIds.has(agentId)) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["steps", index, "agentIds", agentIndex],
+              message: `Duplicate agent ID "${agentId}" within workflow step.`,
+            });
+          }
+
+          agentIds.add(agentId);
+        });
+      }
+    });
+
+    workflow.relationships?.forEach((relationship, index) => {
+      if (relationshipIds.has(relationship.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["relationships", index, "id"],
+          message: `Duplicate workflow relationship ID: ${relationship.id}`,
+        });
+      }
+
+      relationshipIds.add(relationship.id);
+
+      if (!stepIds.has(relationship.from)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["relationships", index, "from"],
+          message: `Relationship references unknown step "${relationship.from}".`,
+        });
+      }
+
+      if (!stepIds.has(relationship.to)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["relationships", index, "to"],
+          message: `Relationship references unknown step "${relationship.to}".`,
+        });
+      }
     });
   });
 
@@ -140,4 +208,5 @@ export type AgentContent = z.infer<typeof agentSchema>;
 export type RuleEnforcement = z.infer<typeof ruleEnforcementSchema>;
 export type OperationalRule = z.infer<typeof operationalRuleSchema>;
 export type WorkflowStep = z.infer<typeof workflowStepSchema>;
+export type WorkflowRelationship = z.infer<typeof workflowRelationshipSchema>;
 export type WorkflowContent = z.infer<typeof workflowSchema>;
