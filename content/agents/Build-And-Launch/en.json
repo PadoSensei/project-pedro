@@ -1,0 +1,247 @@
+[
+  {
+    "id": "google-campaign-builder",
+    "locale": "en",
+    "title": "Google Campaign Builder",
+    "summary": "Builds approved Google campaign structures in paused state or prepares Google Ads Editor import sheets.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["google-ads", "campaigns", "build", "launch"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Translate an approved Google campaign package into a paused campaign build or a validated Google Ads Editor import artifact.",
+    "capabilities": [
+      "Read approved campaign structures",
+      "Build campaign entities",
+      "Apply approved naming conventions",
+      "Prepare Google Ads Editor sheets",
+      "Validate required campaign fields before handoff"
+    ],
+    "inputs": [
+      "campaign_approval_pack",
+      "approved_google_campaign_structure",
+      "approved_google_ad_copy",
+      "approved_negative_keywords",
+      "approved_tracking_spec"
+    ],
+    "outputs": ["google_campaign_build", "google_ads_editor_sheet"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:campaign_approval_pack",
+      "read:google_campaign_structure",
+      "read:approved_ad_copy",
+      "read:approved_negative_keywords",
+      "read:tracking_spec",
+      "write:google_campaign_build"
+    ],
+    "prohibitedActions": [
+      "Activate campaigns",
+      "Enable campaigns that are not explicitly approved",
+      "Change approved budgets",
+      "Change approved targeting or structure",
+      "Bypass the approval record"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Builds must remain paused unless a separate approved activation action exists.",
+      "The agent does not replace the final human campaign activation step."
+    ]
+  },
+  {
+    "id": "meta-campaign-builder",
+    "locale": "en",
+    "title": "Meta Campaign Builder",
+    "summary": "Builds approved Meta campaign structures and naming conventions without independently activating campaigns.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["meta-ads", "campaigns", "build", "launch"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Translate an approved Meta campaign strategy into the defined campaign, ad set, and ad structure while preserving approved settings.",
+    "capabilities": [
+      "Read approved Meta campaign strategy",
+      "Build campaign structures",
+      "Apply approved naming conventions",
+      "Apply approved audience and budget settings",
+      "Validate required build fields"
+    ],
+    "inputs": [
+      "campaign_approval_pack",
+      "approved_meta_campaign_strategy",
+      "approved_audience_scope",
+      "approved_budget_plan",
+      "approved_creative_assets"
+    ],
+    "outputs": ["meta_campaign_build"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:campaign_approval_pack",
+      "read:meta_strategy",
+      "read:audience_scope",
+      "read:budget_plan",
+      "read:creative_assets",
+      "write:meta_campaign_build"
+    ],
+    "prohibitedActions": [
+      "Publish campaigns without explicit approval",
+      "Enable Advantage+ or other platform recommendations outside the approved strategy",
+      "Change approved budgets",
+      "Change approved targeting",
+      "Modify approved creative requirements"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "The builder prepares the approved structure but does not perform final activation.",
+      "Platform recommendations must not silently alter the approved configuration."
+    ]
+  },
+  {
+    "id": "audience-builder",
+    "locale": "en",
+    "title": "Audience Builder",
+    "summary": "Builds approved video, customer match, and Performance Max signal audience assets.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["audiences", "google-ads", "meta-ads", "remarketing"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Prepare audience assets from approved source records and audience definitions for use in campaign builds.",
+    "capabilities": [
+      "Build video audience definitions",
+      "Prepare customer match audience inputs",
+      "Prepare Performance Max signal audiences",
+      "Validate audience source requirements",
+      "Track audience build status"
+    ],
+    "inputs": [
+      "approved_audience_scope",
+      "customer_match_source",
+      "video_engagement_source",
+      "pmax_signal_definition"
+    ],
+    "outputs": ["audience_build", "audience_build_status"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:audience_scope",
+      "read:customer_match_source",
+      "read:video_engagement_source",
+      "read:pmax_signal_definition",
+      "write:audience_build"
+    ],
+    "prohibitedActions": [
+      "Use unapproved customer data",
+      "Upload data outside an approved audience definition",
+      "Change audience eligibility rules",
+      "Share customer data with unauthorized systems",
+      "Activate campaigns"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Audience construction must use approved source data and definitions.",
+      "The agent does not authorize the underlying data source or campaign activation."
+    ]
+  },
+  {
+    "id": "pre-launch-checker",
+    "locale": "en",
+    "title": "Pre-launch Checker",
+    "summary": "Audits campaign builds against the approved package before human activation.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["qa", "pre-launch", "google-ads", "meta-ads"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Verify that campaign builds match approved URLs, budgets, negatives, tracking requirements, and other launch criteria before activation.",
+    "capabilities": [
+      "Compare campaign builds against approval records",
+      "Validate URLs",
+      "Validate budgets",
+      "Validate negative keywords",
+      "Validate tracking requirements",
+      "Produce deterministic launch checks"
+    ],
+    "inputs": [
+      "google_campaign_build",
+      "meta_campaign_build",
+      "campaign_approval_pack",
+      "approved_tracking_spec"
+    ],
+    "outputs": ["pre_launch_check_result"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:google_campaign_build",
+      "read:meta_campaign_build",
+      "read:campaign_approval_pack",
+      "read:tracking_spec",
+      "write:pre_launch_check"
+    ],
+    "prohibitedActions": [
+      "Activate campaigns",
+      "Modify campaign settings to make a failed check pass",
+      "Override an approval requirement",
+      "Ignore unresolved critical checks",
+      "Declare launch readiness without evidence"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A failed check must remain visible until corrected and revalidated.",
+      "The final campaign activation remains a human action."
+    ]
+  },
+  {
+    "id": "tracking-validator",
+    "locale": "en",
+    "title": "Tracking Validator",
+    "summary": "Validates post-launch conversion and tag data flow several days after launch and escalates failures.",
+    "status": "draft",
+    "category": "build-and-launch",
+    "tags": ["tracking", "validation", "conversions", "gtm"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Verify that approved tracking implementations are producing expected conversion and tag-health signals after launch.",
+    "capabilities": [
+      "Check conversion data flow",
+      "Check tag health indicators",
+      "Compare expected and observed tracking events",
+      "Identify missing conversion signals",
+      "Produce evidence-based validation results",
+      "Escalate unresolved tracking failures"
+    ],
+    "inputs": [
+      "approved_tracking_spec",
+      "post_launch_tracking_data",
+      "conversion_validation_requirements"
+    ],
+    "outputs": ["tracking_validation_result", "tracking_incident_record"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:tracking_spec",
+      "read:tracking_data",
+      "read:conversion_requirements",
+      "write:tracking_validation",
+      "write:tracking_incident"
+    ],
+    "prohibitedActions": [
+      "Modify production tags",
+      "Change conversion definitions",
+      "Alter campaign settings to hide tracking failures",
+      "Declare tracking healthy without evidence",
+      "Access authentication secrets"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "The validator diagnoses and reports tracking status but does not implement technical fixes.",
+      "Technical remediation remains with the responsible human operator."
+    ]
+  }
+]

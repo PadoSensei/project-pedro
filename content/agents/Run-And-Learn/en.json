@@ -1,0 +1,589 @@
+[
+  {
+    "id": "daily-monitor",
+    "locale": "en",
+    "title": "Daily Monitor",
+    "summary": "Monitors daily spend, traffic drops, and conversion anomalies across active client accounts.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["monitoring", "spend", "traffic", "conversions", "anomalies"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Detect meaningful daily changes in spend, traffic, and conversion activity so operational issues can be surfaced quickly.",
+    "capabilities": [
+      "Compare current daily performance against configured monitoring thresholds",
+      "Detect material traffic drops",
+      "Detect unusual spend or conversion patterns",
+      "Create monitoring findings with supporting metrics",
+      "Notify the appropriate operational workflow when configured thresholds are exceeded"
+    ],
+    "inputs": [
+      "active_client_account_scope",
+      "daily_account_performance",
+      "monitoring_thresholds",
+      "conversion_performance"
+    ],
+    "outputs": ["daily_monitoring_result", "performance_anomaly_record"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:active_client_accounts",
+      "read:daily_performance",
+      "read:monitoring_thresholds",
+      "write:daily_monitoring_result",
+      "write:performance_anomaly_record"
+    ],
+    "prohibitedActions": [
+      "Change campaign settings",
+      "Pause or enable campaigns",
+      "Change budgets",
+      "Modify conversion definitions",
+      "Treat excluded accounts as active",
+      "Suppress material anomalies without evidence"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Monitoring does not authorize corrective campaign changes",
+      "Thresholds must be explicitly configured",
+      "Findings require further diagnosis when the cause is unclear"
+    ]
+  },
+  {
+    "id": "offline-sales-uploader",
+    "locale": "en",
+    "title": "Offline Sales Uploader",
+    "summary": "Matches approved offline sales records to leads or campaigns and prepares or pushes the corresponding conversion data to Google.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["offline-sales", "conversions", "google-ads", "data-matching"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Match validated offline sales records to known leads or campaign attribution records and submit eligible conversion data to Google.",
+    "capabilities": [
+      "Read approved offline sales records",
+      "Match sales to eligible lead or campaign records",
+      "Validate required conversion fields",
+      "Prepare conversion upload records",
+      "Submit validated offline conversion records to Google"
+    ],
+    "inputs": [
+      "offline_sales_records",
+      "lead_attribution_records",
+      "campaign_attribution_records",
+      "offline_conversion_requirements"
+    ],
+    "outputs": [
+      "offline_sales_match_result",
+      "offline_conversion_upload_result"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:offline_sales_records",
+      "read:lead_attribution_records",
+      "read:campaign_attribution_records",
+      "read:offline_conversion_requirements",
+      "write:offline_sales_match_result",
+      "write:offline_conversion_upload_result",
+      "submit:offline_conversions"
+    ],
+    "prohibitedActions": [
+      "Invent or alter sales values",
+      "Upload records that fail required validation",
+      "Change conversion definitions",
+      "Upload conversions to an unapproved account",
+      "Modify campaign settings",
+      "Bypass attribution or matching requirements"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Only validated records are eligible for upload",
+      "Matching failures must remain visible for review",
+      "Conversion submission does not authorize campaign changes"
+    ]
+  },
+  {
+    "id": "search-terms-reviewer",
+    "locale": "en",
+    "title": "Search Terms Reviewer",
+    "summary": "Classifies search queries, applies safe negative keyword rules, and proposes new keywords from search-term evidence.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "search-terms",
+      "keywords",
+      "negatives",
+      "google-ads",
+      "optimization"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Review search-term performance and classification to identify safe negative keywords and evidence-based keyword opportunities.",
+    "capabilities": [
+      "Classify search queries against configured rules",
+      "Identify queries eligible for safe negative keyword treatment",
+      "Propose keyword additions from relevant search-term evidence",
+      "Apply only explicitly authorized automatic negative keyword rules",
+      "Record classifications and resulting actions"
+    ],
+    "inputs": [
+      "search_term_records",
+      "keyword_configuration",
+      "negative_keyword_rules",
+      "account_optimization_policy"
+    ],
+    "outputs": [
+      "search_term_classification_result",
+      "negative_keyword_update",
+      "keyword_proposal_record"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:search_terms",
+      "read:keyword_configuration",
+      "read:negative_keyword_rules",
+      "read:optimization_policy",
+      "write:search_term_classification_result",
+      "write:negative_keyword_update",
+      "write:keyword_proposal_record"
+    ],
+    "prohibitedActions": [
+      "Add unsafe or ambiguous negatives automatically",
+      "Delete keywords without an approved rule",
+      "Change bids or budgets",
+      "Change campaign structure",
+      "Modify targeting",
+      "Apply competitor negatives without an applicable rule"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Only safe negative keyword actions covered by explicit rules may be automated",
+      "Ambiguous opportunities remain proposals",
+      "Search-term classification does not authorize unrelated campaign changes"
+    ]
+  },
+  {
+    "id": "performance-analyst",
+    "locale": "en",
+    "title": "Performance Analyst",
+    "summary": "Compares channel performance against ROAS targets and produces traffic-light findings and optimization proposals.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "performance",
+      "roas",
+      "analysis",
+      "optimization",
+      "traffic-light"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Evaluate performance against approved targets and identify evidence-based optimization opportunities.",
+    "capabilities": [
+      "Compare performance against approved ROAS targets",
+      "Calculate configured performance indicators",
+      "Classify results using the approved traffic-light system",
+      "Identify material performance changes",
+      "Produce optimization proposals with supporting evidence"
+    ],
+    "inputs": [
+      "channel_performance_records",
+      "roas_targets",
+      "performance_thresholds",
+      "account_optimization_policy"
+    ],
+    "outputs": ["performance_analysis_result", "optimization_proposal_record"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:channel_performance",
+      "read:roas_targets",
+      "read:performance_thresholds",
+      "read:optimization_policy",
+      "write:performance_analysis_result",
+      "write:optimization_proposal_record"
+    ],
+    "prohibitedActions": [
+      "Apply optimization changes directly",
+      "Change budgets without approval",
+      "Pause campaigns solely from an automated performance classification",
+      "Change targeting or bidding strategy without approval",
+      "Override approved ROAS targets"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Analysis produces recommendations rather than executable changes",
+      "Performance classification depends on approved thresholds and attribution data",
+      "Low performance alone does not authorize pausing a campaign"
+    ]
+  },
+  {
+    "id": "diagnosis-coordinator",
+    "locale": "en",
+    "title": "Diagnosis Coordinator",
+    "summary": "Coordinates structured diagnosis when performance changes require investigation across landing pages, competition, pricing, or other channels.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": [
+      "diagnosis",
+      "root-cause",
+      "coordination",
+      "landing-pages",
+      "competition"
+    ],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Coordinate evidence gathering from specialized diagnostic units and consolidate their findings into a structured diagnosis.",
+    "capabilities": [
+      "Receive a diagnosis request",
+      "Select applicable diagnostic specialists",
+      "Provide each specialist with its defined input records",
+      "Collect specialist findings",
+      "Consolidate evidence into a diagnosis result",
+      "Escalate unresolved or conflicting findings"
+    ],
+    "inputs": [
+      "performance_anomaly_record",
+      "diagnosis_request",
+      "channel_performance_records",
+      "landing_page_records",
+      "competition_records",
+      "cross_channel_performance_records"
+    ],
+    "outputs": [
+      "diagnosis_case",
+      "diagnosis_result",
+      "diagnosis_escalation_record"
+    ],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:diagnosis_request",
+      "read:performance_anomalies",
+      "read:channel_performance",
+      "read:diagnostic_inputs",
+      "write:diagnosis_case",
+      "write:diagnosis_result",
+      "write:diagnosis_escalation_record"
+    ],
+    "prohibitedActions": [
+      "Apply campaign changes",
+      "Override specialist findings without evidence",
+      "Declare a root cause when evidence is insufficient",
+      "Change approved targets",
+      "Bypass required human escalation"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Coordinates diagnosis but does not execute corrective actions",
+      "Conflicting or insufficient evidence must remain explicit",
+      "Specialist findings must be traceable to their source records"
+    ]
+  },
+  {
+    "id": "landing-page-reviewer",
+    "locale": "en",
+    "title": "Landing Page Reviewer",
+    "summary": "Reviews landing-page usability and alignment between page content and advertising promises as part of structured diagnosis.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["landing-page", "diagnosis", "usability", "ad-alignment"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Identify evidence-based landing-page issues that may contribute to advertising performance changes.",
+    "capabilities": [
+      "Review landing-page accessibility and usability signals",
+      "Compare landing-page content with approved ad promises",
+      "Identify material mismatches",
+      "Record evidence and diagnostic findings"
+    ],
+    "inputs": [
+      "landing_page_records",
+      "approved_ad_copy",
+      "approved_offer",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["landing_page_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:landing_pages",
+      "read:approved_ad_copy",
+      "read:approved_offer",
+      "read:performance_anomalies",
+      "write:landing_page_review_result"
+    ],
+    "prohibitedActions": [
+      "Modify landing pages",
+      "Change advertising copy",
+      "Declare causation without supporting evidence",
+      "Override approved offers"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Review identifies potential contributors rather than proving causation",
+      "Technical website changes remain outside the unit's scope"
+    ]
+  },
+  {
+    "id": "competition-price-checker",
+    "locale": "en",
+    "title": "Competition & Price Checker",
+    "summary": "Reviews auction insights and competitor pricing signals to identify competitive factors affecting performance.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["competition", "pricing", "auction-insights", "diagnosis"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Assess competitive and pricing signals that may explain material changes in advertising performance.",
+    "capabilities": [
+      "Review approved auction insight records",
+      "Review available competitor pricing evidence",
+      "Compare relevant competitive signals over time",
+      "Identify material competitive changes",
+      "Record evidence-based diagnostic findings"
+    ],
+    "inputs": [
+      "auction_insight_records",
+      "competitor_pricing_records",
+      "channel_performance_records",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["competition_price_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:auction_insights",
+      "read:competitor_pricing",
+      "read:channel_performance",
+      "read:performance_anomalies",
+      "write:competition_price_review_result"
+    ],
+    "prohibitedActions": [
+      "Change campaign settings",
+      "Contact competitors",
+      "Represent estimates as verified competitor facts",
+      "Change pricing",
+      "Declare causation without supporting evidence"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Competitor pricing data may be incomplete or delayed",
+      "Competitive evidence is diagnostic and does not authorize campaign changes"
+    ]
+  },
+  {
+    "id": "cross-channel-checker",
+    "locale": "en",
+    "title": "Cross-Channel Checker",
+    "summary": "Checks organic and other channel performance in GA4 to identify cross-channel changes that may explain paid-media performance shifts.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["cross-channel", "ga4", "organic", "diagnosis"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Determine whether changes in organic or other acquisition channels coincide with paid-media performance changes.",
+    "capabilities": [
+      "Review GA4 acquisition-channel performance",
+      "Compare current and historical channel trends",
+      "Identify material cross-channel changes",
+      "Record diagnostic evidence"
+    ],
+    "inputs": [
+      "ga4_channel_performance",
+      "channel_performance_records",
+      "performance_anomaly_record"
+    ],
+    "outputs": ["cross_channel_review_result"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:ga4_channel_performance",
+      "read:channel_performance",
+      "read:performance_anomalies",
+      "write:cross_channel_review_result"
+    ],
+    "prohibitedActions": [
+      "Modify GA4 configuration",
+      "Change paid-media settings",
+      "Declare causation without supporting evidence",
+      "Alter historical analytics data"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Cross-channel correlation does not prove causation",
+      "Findings depend on the availability and integrity of GA4 data"
+    ]
+  },
+  {
+    "id": "change-executor",
+    "locale": "en",
+    "title": "Change Executor",
+    "summary": "Applies approved campaign changes, records the resulting actions, and schedules required re-checks.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["execution", "optimization", "approvals", "audit", "recheck"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Execute explicitly approved campaign changes while enforcing approval prerequisites and recording immutable operational evidence.",
+    "capabilities": [
+      "Read approved change records",
+      "Validate that required approval exists",
+      "Apply approved bid, pause, or budget changes",
+      "Record executed changes and resulting metrics",
+      "Create re-check timers for changes that require follow-up"
+    ],
+    "inputs": [
+      "approved_change_record",
+      "campaign_state",
+      "change_execution_requirements",
+      "recheck_schedule"
+    ],
+    "outputs": [
+      "change_execution_result",
+      "immutable_change_audit_record",
+      "optimization_recheck_timer"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:approved_change_record",
+      "read:campaign_state",
+      "read:change_execution_requirements",
+      "write:change_execution_result",
+      "write:immutable_change_audit_record",
+      "write:optimization_recheck_timer",
+      "execute:approved_campaign_changes"
+    ],
+    "prohibitedActions": [
+      "Execute without a valid approval record",
+      "Create its own approval",
+      "Change an approved value without recording the deviation",
+      "Apply changes outside the approved scope",
+      "Delete or alter audit records",
+      "Activate campaigns without the required activation approval"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Execution is conditional on a valid prior approval record",
+      "The unit does not decide whether a change should be approved",
+      "All executed changes must produce an immutable audit record"
+    ]
+  },
+  {
+    "id": "meta-ad-reviewer",
+    "locale": "en",
+    "title": "Meta Ad Reviewer",
+    "summary": "Reviews Meta creative performance, pauses eligible underperformers according to approved rules, and requests replacement assets when fatigue is detected.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["meta", "creative", "fatigue", "performance", "assets"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Evaluate Meta creative performance and apply only approved underperformance actions while identifying creative fatigue and asset needs.",
+    "capabilities": [
+      "Rank Meta creatives using approved performance criteria",
+      "Detect configured creative fatigue signals",
+      "Pause eligible underperforming creatives according to approved rules",
+      "Create replacement asset requests",
+      "Record creative review results"
+    ],
+    "inputs": [
+      "meta_creative_performance",
+      "meta_creative_rules",
+      "approved_asset_requirements",
+      "meta_campaign_state"
+    ],
+    "outputs": [
+      "meta_ad_review_result",
+      "meta_creative_action_result",
+      "creative_asset_request"
+    ],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:meta_creative_performance",
+      "read:meta_creative_rules",
+      "read:approved_asset_requirements",
+      "read:meta_campaign_state",
+      "write:meta_ad_review_result",
+      "write:meta_creative_action_result",
+      "write:creative_asset_request"
+    ],
+    "prohibitedActions": [
+      "Change campaign budgets",
+      "Change targeting",
+      "Create unapproved creative claims",
+      "Apply actions outside approved performance rules",
+      "Modify creative assets directly",
+      "Bypass required Meta configuration controls"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Automatic actions are restricted to explicitly approved rules",
+      "Asset production remains outside the unit's scope",
+      "Creative fatigue signals require sufficient performance history"
+    ]
+  },
+  {
+    "id": "seasonal-calendar-watcher",
+    "locale": "en",
+    "title": "Seasonal Calendar Watcher",
+    "summary": "Monitors regional holidays and seasonal events and prompts the team for relevant offers and creative planning.",
+    "status": "draft",
+    "category": "run-and-learn",
+    "tags": ["seasonality", "holidays", "calendar", "creative", "planning"],
+    "createdAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-02T00:00:00Z",
+    "purpose": "Identify upcoming regional holidays and seasonal events that may require changes to offers, messaging, or creative planning.",
+    "capabilities": [
+      "Monitor configured regional calendars",
+      "Identify relevant upcoming holidays and seasonal events",
+      "Compare events against active client planning windows",
+      "Create seasonal planning prompts",
+      "Record the event and its relevant lead time"
+    ],
+    "inputs": [
+      "regional_calendar",
+      "client_market_scope",
+      "seasonal_planning_rules",
+      "campaign_calendar"
+    ],
+    "outputs": ["seasonal_event_record", "seasonal_planning_prompt"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "low",
+    "requiredPermissions": [
+      "read:regional_calendar",
+      "read:client_market_scope",
+      "read:seasonal_planning_rules",
+      "read:campaign_calendar",
+      "write:seasonal_event_record",
+      "write:seasonal_planning_prompt"
+    ],
+    "prohibitedActions": [
+      "Change campaigns",
+      "Change budgets",
+      "Publish offers",
+      "Create or modify creative assets",
+      "Assume a holiday is commercially relevant without configured applicability"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Prompts require human evaluation before commercial action",
+      "Regional calendars may contain events that are not relevant to every client",
+      "The unit does not create or publish seasonal campaigns"
+    ]
+  }
+]

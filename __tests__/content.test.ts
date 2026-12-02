@@ -45,7 +45,7 @@ describe("content readers", () => {
 
   it("rejects invalid JSON syntax", () => {
     const reader = createReader();
-    const agentsDirectory = path.join(tempDirectory, "agents");
+    const agentsDirectory = path.join(tempDirectory, "agents", "Prepare-Phase");
 
     fs.mkdirSync(agentsDirectory, { recursive: true });
     fs.writeFileSync(path.join(agentsDirectory, "en.json"), "{ invalid");
@@ -55,7 +55,7 @@ describe("content readers", () => {
 
   it("rejects duplicate IDs in a collection", () => {
     const reader = createReader();
-    const agentsDirectory = path.join(tempDirectory, "agents");
+    const agentsDirectory = path.join(tempDirectory, "agents", "Prepare-Phase");
 
     fs.mkdirSync(agentsDirectory, { recursive: true });
 
@@ -78,6 +78,7 @@ describe("content readers", () => {
       requiredPermissions: [],
       prohibitedActions: [],
       humanApprovalRequired: false,
+      autonomyCode: "D",
     };
 
     fs.writeFileSync(
@@ -90,7 +91,7 @@ describe("content readers", () => {
 
   it("rejects a collection containing the wrong locale", () => {
     const reader = createReader();
-    const agentsDirectory = path.join(tempDirectory, "agents");
+    const agentsDirectory = path.join(tempDirectory, "agents", "Prepare-Phase");
 
     fs.mkdirSync(agentsDirectory, { recursive: true });
 
@@ -113,6 +114,7 @@ describe("content readers", () => {
       requiredPermissions: [],
       prohibitedActions: [],
       humanApprovalRequired: false,
+      autonomyCode: "D",
     };
 
     fs.writeFileSync(

@@ -30,7 +30,8 @@ const agent = {
   capabilities: ["reporting"],
   inputs: ["campaign-data"],
   outputs: ["report"],
-  autonomyLevel: "assisted" as const,
+  autonomyLevel: "autonomous" as const,
+  autonomyCode: "B" as const,
   riskLevel: "low" as const,
   requiredPermissions: ["read-reports"],
   prohibitedActions: ["modify-budgets"],
@@ -93,7 +94,7 @@ describe("content schemas", () => {
       documentSchema.safeParse({
         ...document,
         unexpectedField: "not allowed",
-      }).success,
+      }).success
     ).toBe(false);
   });
 
@@ -102,7 +103,7 @@ describe("content schemas", () => {
       documentSchema.safeParse({
         ...document,
         locale: "es",
-      }).success,
+      }).success
     ).toBe(false);
   });
 
@@ -111,7 +112,7 @@ describe("content schemas", () => {
       documentSchema.safeParse({
         ...document,
         createdAt: "not-a-date",
-      }).success,
+      }).success
     ).toBe(false);
   });
 
@@ -120,7 +121,7 @@ describe("content schemas", () => {
       documentSchema.safeParse({
         ...document,
         category: "Paid Media",
-      }).success,
+      }).success
     ).toBe(false);
   });
 
@@ -132,7 +133,7 @@ describe("content schemas", () => {
           ...workflow.steps,
           { ...workflow.steps[0], title: "Second step" },
         ],
-      }).success,
+      }).success
     ).toBe(false);
   });
 });

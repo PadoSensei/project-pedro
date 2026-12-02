@@ -52,7 +52,12 @@ describe("content integrity", () => {
   it("detects invalid JSON", () => {
     setup();
 
-    const filePath = path.join(tempDirectory, "agents", "en.json");
+    const filePath = path.join(
+      tempDirectory,
+      "agents",
+      "Prepare-Phase",
+      "en.json"
+    );
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, "{ invalid");
 
@@ -68,9 +73,11 @@ describe("content integrity", () => {
 
     writeJson("docs/en/test-document.json", document("Invalid_ID", "en"));
 
-    expect(validateContentIntegrity(tempDirectory).some((issue) =>
-      issue.message.includes("must use lowercase kebab-case")
-    )).toBe(true);
+    expect(
+      validateContentIntegrity(tempDirectory).some((issue) =>
+        issue.message.includes("must use lowercase kebab-case")
+      )
+    ).toBe(true);
   });
 
   it("detects missing published translation counterparts", () => {
@@ -81,9 +88,11 @@ describe("content integrity", () => {
       document("test-document", "en", "published")
     );
 
-    expect(validateContentIntegrity(tempDirectory).some((issue) =>
-      issue.message.includes('missing its pt counterpart')
-    )).toBe(true);
+    expect(
+      validateContentIntegrity(tempDirectory).some((issue) =>
+        issue.message.includes("missing its pt counterpart")
+      )
+    ).toBe(true);
   });
 
   it("accepts published records with published counterparts", () => {
@@ -109,9 +118,11 @@ describe("content integrity", () => {
       relatedIds: ["missing-record"],
     });
 
-    expect(validateContentIntegrity(tempDirectory).some((issue) =>
-      issue.message.includes('unknown related ID "missing-record"')
-    )).toBe(true);
+    expect(
+      validateContentIntegrity(tempDirectory).some((issue) =>
+        issue.message.includes('unknown related ID "missing-record"')
+      )
+    ).toBe(true);
   });
 
   it("detects IDs reused across content types", () => {
@@ -119,7 +130,7 @@ describe("content integrity", () => {
 
     writeJson("docs/en/test-document.json", document("shared-id", "en"));
 
-    writeJson("agents/en.json", [
+    writeJson("agents/Prepare-Phase/en.json", [
       {
         id: "shared-id",
         locale: "en",
@@ -139,12 +150,15 @@ describe("content integrity", () => {
         requiredPermissions: [],
         prohibitedActions: [],
         humanApprovalRequired: false,
+        autonomyCode: "D",
       },
     ]);
 
-    expect(validateContentIntegrity(tempDirectory).some((issue) =>
-      issue.message.includes("used by multiple content types")
-    )).toBe(true);
+    expect(
+      validateContentIntegrity(tempDirectory).some((issue) =>
+        issue.message.includes("used by multiple content types")
+      )
+    ).toBe(true);
   });
 
   it("detects likely embedded credentials without exposing their values", () => {
@@ -157,9 +171,11 @@ describe("content integrity", () => {
 
     const issues = validateContentIntegrity(tempDirectory);
 
-    expect(issues.some((issue) =>
-      issue.message.includes("Possible embedded credential or secret")
-    )).toBe(true);
+    expect(
+      issues.some((issue) =>
+        issue.message.includes("Possible embedded credential or secret")
+      )
+    ).toBe(true);
     expect(JSON.stringify(issues)).not.toContain("example-secret-value-12345");
   });
 });

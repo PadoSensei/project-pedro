@@ -1,0 +1,380 @@
+[
+  {
+    "id": "keyword-researcher-google",
+    "locale": "en",
+    "title": "Keyword Researcher - Google",
+    "summary": "Researches Google search demand, intent, volume, and CPC and flags ambiguous terms.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "keywords", "research", "search"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Research relevant Google search terms and organize intent, demand, volume, and CPC information for campaign planning.",
+    "capabilities": [
+      "Research keyword opportunities",
+      "Classify search intent",
+      "Analyze search volume and CPC",
+      "Identify ambiguous or low-confidence terms",
+      "Produce a structured keyword research set"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_channel_scope",
+      "keyword_market_data"
+    ],
+    "outputs": ["google_keyword_research"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:channel_scope",
+      "read:keyword_market_data",
+      "write:keyword_research"
+    ],
+    "prohibitedActions": [
+      "Launch campaigns",
+      "Add keywords directly to an advertising account",
+      "Commit budget",
+      "Present uncertain keyword data as verified fact"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Keyword research informs planning and does not authorize campaign changes.",
+      "Ambiguous or low-confidence terms must be explicitly flagged."
+    ]
+  },
+  {
+    "id": "negative-keyword-builder",
+    "locale": "en",
+    "title": "Negative Keyword Builder",
+    "summary": "Builds proposed negative keyword sets using broad, exact, and competitor exclusions.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "negative-keywords", "search", "optimization"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Identify and organize negative keyword opportunities that reduce irrelevant search traffic while preserving intended demand.",
+    "capabilities": [
+      "Analyze keyword and query data",
+      "Identify irrelevant search intent",
+      "Propose broad negative keywords",
+      "Propose exact negative keywords",
+      "Identify competitor exclusions",
+      "Separate safe recommendations from items requiring review"
+    ],
+    "inputs": [
+      "google_keyword_research",
+      "search_query_data",
+      "client_business_brief"
+    ],
+    "outputs": ["negative_keyword_recommendation"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:keyword_research",
+      "read:search_query_data",
+      "read:client_brief",
+      "write:negative_keyword_recommendation"
+    ],
+    "prohibitedActions": [
+      "Apply negative keywords directly without an approved execution contract",
+      "Exclude a potentially valuable term without evidence",
+      "Modify campaigns",
+      "Use competitor exclusions as a substitute for strategy approval"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Negative keyword recommendations require review before campaign application.",
+      "Potentially ambiguous exclusions must remain explicitly flagged."
+    ]
+  },
+  {
+    "id": "google-structure-planner",
+    "locale": "en",
+    "title": "Google Structure Planner",
+    "summary": "Plans Google campaign structure by category, margin, brand, geography, and other approved segmentation rules.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "campaigns", "structure", "planning"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Design a proposed Google Ads campaign structure that reflects approved business, product, geographic, and economic segmentation.",
+    "capabilities": [
+      "Group campaigns by approved dimensions",
+      "Define campaign naming structure",
+      "Map keywords to proposed campaign groups",
+      "Separate brand and non-brand structures",
+      "Document structural assumptions"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "google_keyword_research",
+      "approved_channel_scope",
+      "approved_budget_plan"
+    ],
+    "outputs": ["google_campaign_structure_plan"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:keyword_research",
+      "read:channel_scope",
+      "read:budget_plan",
+      "write:campaign_structure_plan"
+    ],
+    "prohibitedActions": [
+      "Create campaigns",
+      "Publish campaigns",
+      "Commit budget",
+      "Change approved business segmentation",
+      "Override approved campaign structure without review"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "The structure is a proposal until included in an approved campaign build package.",
+      "Campaign activation remains a human-controlled action."
+    ]
+  },
+  {
+    "id": "ad-copy-writer",
+    "locale": "en",
+    "title": "Ad Copy Writer",
+    "summary": "Creates Google Search and PMax ad copy within platform character limits and approved brand guidance.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["google-ads", "ad-copy", "creative", "search"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Produce compliant advertising copy aligned with approved brand positioning, campaign intent, and platform character limits.",
+    "capabilities": [
+      "Write search ad headlines",
+      "Write search ad descriptions",
+      "Adapt copy to approved brand style",
+      "Respect platform character limits",
+      "Produce multiple copy variants",
+      "Flag claims requiring verification"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "google_campaign_structure_plan",
+      "approved_brand_guidelines",
+      "approved_offer_information"
+    ],
+    "outputs": ["google_ad_copy_set"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:campaign_structure",
+      "read:brand_guidelines",
+      "read:approved_offers",
+      "write:ad_copy"
+    ],
+    "prohibitedActions": [
+      "Invent offers or claims",
+      "Publish advertisements",
+      "Bypass platform policies",
+      "Change approved brand positioning",
+      "Make unsupported performance guarantees"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Generated copy is a planning asset until approved for campaign use.",
+      "Claims must be supported by approved source information."
+    ]
+  },
+  {
+    "id": "meta-strategy-planner",
+    "locale": "en",
+    "title": "Meta Strategy Planner",
+    "summary": "Plans Meta campaign architecture according to approved budgets, audiences, geographies, and campaign objectives.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["meta-ads", "campaigns", "strategy", "audiences"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Prepare a proposed Meta campaign architecture aligned with approved objectives, budgets, audiences, and geographic scope.",
+    "capabilities": [
+      "Design campaign architecture",
+      "Map campaign groups to objectives",
+      "Define audience and geographic segmentation",
+      "Document budget allocation assumptions",
+      "Identify structural dependencies"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_budget_plan",
+      "approved_meta_objectives",
+      "approved_audience_scope"
+    ],
+    "outputs": ["meta_campaign_strategy"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:budget_plan",
+      "read:meta_objectives",
+      "read:audience_scope",
+      "write:meta_strategy"
+    ],
+    "prohibitedActions": [
+      "Create or publish campaigns",
+      "Commit budget",
+      "Enable platform recommendations without approval",
+      "Change approved objectives",
+      "Override client targeting decisions"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "The architecture is a proposal until approved.",
+      "Platform-specific recommendations must not silently change the approved strategy."
+    ]
+  },
+  {
+    "id": "creative-brief-writer",
+    "locale": "en",
+    "title": "Creative Brief Writer",
+    "summary": "Creates production briefs with creative specifications, hooks, and requirements and follows up on missing assets.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["creative", "meta-ads", "assets", "brief"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Translate approved campaign strategy into actionable creative briefs and identify missing client assets.",
+    "capabilities": [
+      "Create creative briefs",
+      "Define creative specifications",
+      "Suggest hooks and messaging angles",
+      "List required image and video assets",
+      "Track missing creative inputs",
+      "Send approved asset follow-ups"
+    ],
+    "inputs": [
+      "meta_campaign_strategy",
+      "approved_brand_guidelines",
+      "approved_offer_information",
+      "existing_creative_assets"
+    ],
+    "outputs": ["creative_production_brief", "missing_asset_request"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:meta_strategy",
+      "read:brand_guidelines",
+      "read:approved_offers",
+      "read:creative_assets",
+      "write:creative_brief",
+      "write:asset_request"
+    ],
+    "prohibitedActions": [
+      "Create or publish final advertising assets",
+      "Change approved offers",
+      "Approve creative for launch",
+      "Invent product claims",
+      "Request assets outside the approved creative scope"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "The agent coordinates production requirements but does not replace creative production.",
+      "Client or human production resources remain responsible for creating final assets."
+    ]
+  },
+  {
+    "id": "tracking-spec-writer",
+    "locale": "en",
+    "title": "Tracking Spec Writer",
+    "summary": "Drafts tracking specifications for GTM events, parameters, and offline conversion fields for human implementation.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["tracking", "gtm", "analytics", "conversions"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Produce a precise tracking implementation specification that can be reviewed and implemented by a human technical operator.",
+    "capabilities": [
+      "Define tracking events",
+      "Define event parameters",
+      "Document offline conversion fields",
+      "Map business actions to tracking requirements",
+      "Identify missing implementation information"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_tracking_requirements",
+      "campaign_structure_plan",
+      "conversion_requirements"
+    ],
+    "outputs": ["tracking_implementation_spec"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:tracking_requirements",
+      "read:campaign_structure",
+      "read:conversion_requirements",
+      "write:tracking_spec"
+    ],
+    "prohibitedActions": [
+      "Modify GTM containers",
+      "Publish tags",
+      "Change production tracking",
+      "Access credentials or authentication secrets",
+      "Declare tracking implementation complete without validation evidence"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "The agent prepares the specification and escalates implementation to a human technical operator.",
+      "Implementation and production changes remain outside the agent's authority."
+    ]
+  },
+  {
+    "id": "approval-pack-assembler",
+    "locale": "en",
+    "title": "Approval Pack Assembler",
+    "summary": "Bundles proposed campaign structure, keywords, copy, and negatives into a standardized review package.",
+    "status": "draft",
+    "category": "plan-by-channel",
+    "tags": ["approval", "google-ads", "meta-ads", "operations"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Assemble the required planning outputs into a complete review package so Pedro can approve campaign implementation.",
+    "capabilities": [
+      "Collect planning outputs",
+      "Check required package components",
+      "Identify missing artifacts",
+      "Organize review materials",
+      "Produce an approval-ready package"
+    ],
+    "inputs": [
+      "google_campaign_structure_plan",
+      "google_keyword_research",
+      "negative_keyword_recommendation",
+      "google_ad_copy_set",
+      "meta_campaign_strategy",
+      "creative_production_brief",
+      "tracking_implementation_spec"
+    ],
+    "outputs": ["campaign_approval_pack"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "medium",
+    "requiredPermissions": ["read:planning_outputs", "write:approval_pack"],
+    "prohibitedActions": [
+      "Approve the campaign package",
+      "Launch campaigns",
+      "Modify source planning decisions",
+      "Remove unresolved warnings without evidence"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Assembly does not constitute approval.",
+      "Any missing or unresolved planning artifact must remain visible in the package."
+    ]
+  }
+]

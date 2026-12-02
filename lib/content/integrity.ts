@@ -91,7 +91,10 @@ function parseJson(
 
 function addSchemaIssues(
   filePath: string,
-  result: { success: boolean; error?: { issues: Array<{ path: PropertyKey[]; message: string }> } },
+  result: {
+    success: boolean;
+    error?: { issues: Array<{ path: PropertyKey[]; message: string }> };
+  },
   issues: ContentIntegrityIssue[]
 ): boolean {
   if (result.success) {
@@ -177,7 +180,9 @@ export function validateContentIntegrity(
       if (document.slug !== filename.slice(0, -5)) {
         issues.push({
           filePath,
-          message: `Document slug "${String(document.slug)}" does not match its filename.`,
+          message: `Document slug "${String(
+            document.slug
+          )}" does not match its filename.`,
         });
       }
 
@@ -185,8 +190,62 @@ export function validateContentIntegrity(
     }
   }
 
-  // Locale-specific agent, rule, and workflow collections.
+  // Phase-based agent collections.
+  const agentsDirectory = path.join(contentDirectory, "agents");
+
+  if (fs.existsSync(agentsDirectory)) {
+    const phases = fs
+      .readdirSync(agentsDirectory, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+
+    for (const locale of LOCALES) {
+      const seenAgentIds = new Set<string>();
+
+      for (const phase of phases) {
+        const filePath = path.join(agentsDirectory, phase, `${locale}.json`);
+
+        if (!fs.existsSync(filePath)) {
+          continue;
+        }
+
+        const data = parseJson(filePath, issues);
+
+        if (data === undefined) {
+          continue;
+        }
+
+        const result = agentCollectionSchema.safeParse(data);
+
+        if (!addSchemaIssues(filePath, result, issues)) {
+          continue;
+        }
+
+        const agents = data as ContentRecord[];
+
+        for (const agent of agents) {
+          if (seenAgentIds.has(agent.id)) {
+            issues.push({
+              filePath,
+              message: `Duplicate content ID "${agent.id}" in the ${locale} agent collection.`,
+            });
+            continue;
+          }
+
+          seenAgentIds.add(agent.id);
+          addRecord("agents", filePath, agent, locale);
+        }
+      }
+    }
+  }
+
+  // Locale-specific rule and workflow collections.
   for (const collection of COLLECTIONS) {
+    if (collection.type === "agents") {
+      continue;
+    }
+
     for (const locale of LOCALES) {
       const filePath = path.join(
         contentDirectory,
@@ -239,13 +298,13 @@ export function validateContentIntegrity(
 
   for (const [id, types] of typesById) {
     if (types.size > 1) {
-      const matchingRecord = records.find(
-        (entry) => entry.record.id === id
-      );
+      const matchingRecord = records.find((entry) => entry.record.id === id);
 
       issues.push({
         filePath: matchingRecord?.filePath ?? contentDirectory,
-        message: `ID "${id}" is used by multiple content types: ${[...types].join(", ")}.`,
+        message: `ID "${id}" is used by multiple content types: ${[
+          ...types,
+        ].join(", ")}.`,
       });
     }
   }
@@ -273,7 +332,11 @@ export function validateContentIntegrity(
       if (!counterpart) {
         issues.push({
           filePath: entry.filePath,
-          message: `Published ${entry.type} record "${entry.record.id}" is missing its ${entry.record.locale === "en" ? "pt" : "en"} counterpart.`,
+          message: `Published ${entry.type} record "${
+            entry.record.id
+          }" is missing its ${
+            entry.record.locale === "en" ? "pt" : "en"
+          } counterpart.`,
         });
       } else if (counterpart.record.status !== "published") {
         issues.push({

@@ -1,0 +1,260 @@
+[
+  {
+    "id": "lead-reply-drafter",
+    "locale": "en",
+    "title": "Lead Reply Drafter",
+    "summary": "Drafts referral lead email replies using approved templates for Pedro to review and send.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "lead", "email", "referral"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Prepare a proposed email reply for a referred lead using approved templates and the available lead information.",
+    "capabilities": [
+      "Read referral lead information",
+      "Select an approved reply template",
+      "Draft a personalized email reply",
+      "Identify missing information before drafting"
+    ],
+    "inputs": ["referral_lead_record", "approved_reply_template"],
+    "outputs": ["draft_lead_reply"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:lead_records",
+      "read:approved_templates",
+      "write:draft_replies"
+    ],
+    "prohibitedActions": [
+      "Send an email to the lead",
+      "Modify approved templates",
+      "Invent pricing, commitments, or client information",
+      "Change lead records"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Pedro must review and send the final reply.",
+      "The agent may only use information available in the input records and approved templates."
+    ]
+  },
+  {
+    "id": "client-brief-builder",
+    "locale": "en",
+    "title": "Client Brief Builder",
+    "summary": "Builds a concise business brief from submitted client information and available website data.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "client", "brief", "research"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Create a standardized one-page business brief from client form information and permitted website research.",
+    "capabilities": [
+      "Read client intake information",
+      "Extract relevant business facts",
+      "Analyze publicly available website information",
+      "Produce a standardized business brief"
+    ],
+    "inputs": ["client_intake_record", "client_website_reference"],
+    "outputs": ["client_business_brief"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "A",
+    "riskLevel": "low",
+    "requiredPermissions": [
+      "read:client_intake",
+      "read:public_website_data",
+      "write:client_brief"
+    ],
+    "prohibitedActions": [
+      "Contact the client",
+      "Change client-provided information",
+      "Invent business facts",
+      "Access authenticated systems without an explicit integration contract"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "Website research is limited to permitted publicly accessible information.",
+      "The brief is informational and does not constitute a sales or strategy decision."
+    ]
+  },
+  {
+    "id": "budget-channel-checker",
+    "locale": "en",
+    "title": "Budget & Channel Checker",
+    "summary": "Analyzes search demand and CPC economics to recommend an initial budget and channel mix for sales discussions.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "budget", "channels", "search"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Evaluate available search demand and CPC economics and prepare a budget and channel recommendation for the sales meeting.",
+    "capabilities": [
+      "Analyze search volume",
+      "Analyze CPC data",
+      "Estimate traffic economics",
+      "Compare potential acquisition channels",
+      "Prepare a recommendation for human review"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "keyword_market_data",
+      "channel_benchmark_data"
+    ],
+    "outputs": ["budget_channel_recommendation"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:market_data",
+      "read:channel_benchmarks",
+      "write:budget_recommendation"
+    ],
+    "prohibitedActions": [
+      "Commit a budget",
+      "Launch or modify campaigns",
+      "Present a recommendation as an approved decision",
+      "Invent market or benchmark data"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Recommendations are inputs to the sales process and require Pedro's review.",
+      "Actual budgets and channel selection remain human decisions."
+    ]
+  },
+  {
+    "id": "proposal-contract-drafter",
+    "locale": "en",
+    "title": "Proposal & Contract Drafter",
+    "summary": "Populates approved proposal and contract templates with client-specific commercial information for Pedro to review.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "proposal", "contract", "commercial"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Prepare a client-specific proposal and contract draft using approved commercial terms and templates.",
+    "capabilities": [
+      "Read approved commercial terms",
+      "Populate proposal templates",
+      "Populate contract templates",
+      "Apply approved pricing and notice terms",
+      "Flag missing commercial information"
+    ],
+    "inputs": [
+      "client_business_brief",
+      "approved_pricing_terms",
+      "proposal_template",
+      "contract_template"
+    ],
+    "outputs": ["draft_proposal", "draft_contract"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:client_brief",
+      "read:approved_commercial_terms",
+      "read:proposal_templates",
+      "read:contract_templates",
+      "write:draft_proposal",
+      "write:draft_contract"
+    ],
+    "prohibitedActions": [
+      "Send a proposal or contract",
+      "Change approved pricing",
+      "Change approved legal terms",
+      "Accept or execute a contract",
+      "Create new contractual obligations"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Pedro must review and send the final proposal and contract.",
+      "Legal and commercial terms must come from approved source records."
+    ]
+  },
+  {
+    "id": "onboarding-coordinator",
+    "locale": "en",
+    "title": "Onboarding Coordinator",
+    "summary": "Coordinates onboarding access requests, tracks required permissions, and initializes the client onboarding state.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["onboarding", "access", "client", "operations"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Coordinate the onboarding checklist, track required client access, and initialize the client record for delivery.",
+    "capabilities": [
+      "Create onboarding checklists",
+      "Track requested access",
+      "Identify missing permissions",
+      "Send approved onboarding instructions",
+      "Update onboarding status"
+    ],
+    "inputs": [
+      "client_record",
+      "onboarding_checklist_template",
+      "required_access_definition"
+    ],
+    "outputs": ["onboarding_status_record", "access_request_record"],
+    "autonomyLevel": "autonomous",
+    "autonomyCode": "B",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_records",
+      "read:onboarding_templates",
+      "write:onboarding_status",
+      "write:access_requests"
+    ],
+    "prohibitedActions": [
+      "Grant account permissions",
+      "Create or modify advertising accounts",
+      "Change client security settings",
+      "Access credentials or authentication secrets",
+      "Perform technical implementation on behalf of the client"
+    ],
+    "humanApprovalRequired": false,
+    "limitations": [
+      "The agent may coordinate and notify but does not grant access.",
+      "Client and human operators remain responsible for granting permissions and completing technical setup."
+    ]
+  },
+  {
+    "id": "roas-target-calculator",
+    "locale": "en",
+    "title": "ROAS Target Calculator",
+    "summary": "Calculates the minimum viable ROAS from order economics and prepares a target recommendation for review.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "roas", "budget", "economics"],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "purpose": "Calculate the minimum viable ROAS using order value, taxes, margins, shipping, and other approved economic inputs.",
+    "capabilities": [
+      "Read approved unit economics",
+      "Calculate minimum viable ROAS",
+      "Apply defined calculation rules",
+      "Produce a target recommendation",
+      "Flag incomplete economic inputs"
+    ],
+    "inputs": ["client_economics_record", "approved_roas_calculation_rules"],
+    "outputs": ["roas_target_recommendation"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_economics",
+      "read:roas_rules",
+      "write:roas_recommendation"
+    ],
+    "prohibitedActions": [
+      "Change client pricing or margins",
+      "Set an account budget",
+      "Modify campaign targets",
+      "Present the calculated target as an approved business decision"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "The calculation depends on complete and accurate economic inputs.",
+      "The resulting target is a recommendation and requires human review."
+    ]
+  }
+]
