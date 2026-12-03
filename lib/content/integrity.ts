@@ -121,6 +121,11 @@ export function validateContentIntegrity(
   const issues: ContentIntegrityIssue[] = [];
   const records: ParsedRecord[] = [];
 
+  const agentIdsByLocale = new Map<Locale, Set<string>>([
+    ["en", new Set<string>()],
+    ["pt", new Set<string>()],
+  ]);
+
   function addRecord(
     type: ContentType,
     filePath: string,
@@ -234,6 +239,7 @@ export function validateContentIntegrity(
           }
 
           seenAgentIds.add(agent.id);
+          agentIdsByLocale.get(locale)?.add(agent.id);
           addRecord("agents", filePath, agent, locale);
         }
       }
@@ -343,6 +349,30 @@ export function validateContentIntegrity(
           filePath: counterpart.filePath,
           message: `Translation counterpart for published record "${entry.record.id}" must also be published.`,
         });
+      }
+    }
+  }
+
+  // Workflow agentIds must resolve to an existing agent in the same locale.
+  for (const entry of records) {
+    if (entry.type !== "workflows") {
+      continue;
+    }
+
+    const workflow = entry.record;
+    const knownAgentIds = agentIdsByLocale.get(workflow.locale) ?? new Set();
+
+    for (const step of (workflow.steps as Array<Record<string, unknown>>) ??
+      []) {
+      for (const agentId of (step.agentIds as string[] | undefined) ?? []) {
+        if (!knownAgentIds.has(agentId)) {
+          issues.push({
+            filePath: entry.filePath,
+            message: `Workflow "${workflow.id}" step "${String(
+              step.id
+            )}" references unknown agent ID "${agentId}".`,
+          });
+        }
       }
     }
   }
