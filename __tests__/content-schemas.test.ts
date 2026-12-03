@@ -67,6 +67,52 @@ const workflow = {
 };
 
 describe("content schemas", () => {
+  it("rejects workflow steps with duplicate sequence numbers", () => {
+    const result = workflowSchema.safeParse({
+      ...workflow,
+      steps: [
+        {
+          ...workflow.steps[0],
+          sequence: 1,
+        },
+        {
+          id: "approve",
+          sequence: 1,
+          title: "Approve campaign",
+          description: "Approve the reviewed campaign",
+          owner: "human" as const,
+          inputs: ["review-result"],
+          outputs: ["approval"],
+          requiresApproval: true,
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects external relationships with no workflow step endpoint", () => {
+    const result = workflowSchema.safeParse({
+      ...workflow,
+      steps: [
+        {
+          ...workflow.steps[0],
+          sequence: 1,
+        },
+      ],
+      relationships: [
+        {
+          id: "unrelated-external",
+          type: "external" as const,
+          from: "outside-source",
+          to: "outside-destination",
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
   it("accepts a valid document", () => {
     expect(documentSchema.safeParse(document).success).toBe(true);
   });
@@ -136,5 +182,73 @@ describe("content schemas", () => {
         ],
       }).success
     ).toBe(false);
+  });
+  it("accepts workflow relationships between known workflow steps", () => {
+    const result = workflowSchema.safeParse({
+      ...workflow,
+      steps: [
+        {
+          ...workflow.steps[0],
+          sequence: 1,
+        },
+        {
+          id: "approve",
+          sequence: 2,
+          title: "Approve campaign",
+          description: "Approve the reviewed campaign",
+          owner: "human" as const,
+          inputs: ["review-result"],
+          outputs: ["approval"],
+          requiresApproval: true,
+        },
+      ],
+      relationships: [
+        {
+          id: "review-to-approve",
+          type: "handoff" as const,
+          from: "review",
+          to: "approve",
+        },
+      ],
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects workflow relationships that reference unknown steps", () => {
+    const result = workflowSchema.safeParse({
+      ...workflow,
+      steps: [
+        {
+          ...workflow.steps[0],
+          sequence: 1,
+        },
+      ],
+      relationships: [
+        {
+          id: "invalid-return",
+          type: "return" as const,
+          from: "review",
+          to: "missing-step",
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects duplicate agent IDs within a workflow step", () => {
+    const result = workflowSchema.safeParse({
+      ...workflow,
+      steps: [
+        {
+          ...workflow.steps[0],
+          sequence: 1,
+          agentIds: ["test-agent", "test-agent"],
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
   });
 });

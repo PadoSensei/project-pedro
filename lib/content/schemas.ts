@@ -85,6 +85,7 @@ export const operationalRuleSchema = baseContentSchema
   })
   .strict();
 
+// Workflows
 export const workflowRelationshipTypeSchema = z.enum([
   "handoff",
   "dependency",
@@ -114,8 +115,8 @@ export const workflowRelationshipSchema = z.strictObject({
   type: workflowRelationshipTypeSchema,
   from: nonEmptyString,
   to: nonEmptyString,
-  label: nonEmptyString.optional(),
-  condition: nonEmptyString.optional(),
+  label: z.string().min(1).optional(),
+  condition: z.string().min(1).optional(),
 });
 
 export const workflowSchema = baseContentSchema
@@ -133,8 +134,10 @@ export const workflowSchema = baseContentSchema
   .strict()
   .superRefine((workflow, ctx) => {
     const stepIds = new Set<string>();
+    const sequences = new Set<number>();
     const relationshipIds = new Set<string>();
 
+    // Validate workflow steps
     workflow.steps.forEach((step, index) => {
       if (stepIds.has(step.id)) {
         ctx.addIssue({
@@ -146,6 +149,17 @@ export const workflowSchema = baseContentSchema
 
       stepIds.add(step.id);
 
+      if (sequences.has(step.sequence)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["steps", index, "sequence"],
+          message: `Duplicate workflow step sequence: ${step.sequence}`,
+        });
+      }
+
+      sequences.add(step.sequence);
+
+      // Agent IDs must be unique within each step
       if (step.agentIds) {
         const agentIds = new Set<string>();
 
@@ -163,6 +177,7 @@ export const workflowSchema = baseContentSchema
       }
     });
 
+    // Validate workflow relationships
     workflow.relationships?.forEach((relationship, index) => {
       if (relationshipIds.has(relationship.id)) {
         ctx.addIssue({
@@ -174,20 +189,36 @@ export const workflowSchema = baseContentSchema
 
       relationshipIds.add(relationship.id);
 
-      if (!stepIds.has(relationship.from)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["relationships", index, "from"],
-          message: `Relationship references unknown step "${relationship.from}".`,
-        });
-      }
+      const fromExists = stepIds.has(relationship.from);
+      const toExists = stepIds.has(relationship.to);
 
-      if (!stepIds.has(relationship.to)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["relationships", index, "to"],
-          message: `Relationship references unknown step "${relationship.to}".`,
-        });
+      if (relationship.type === "external") {
+        // External relationships must connect to at least one workflow step.
+        if (!fromExists && !toExists) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["relationships", index],
+            message:
+              "External relationships must reference at least one workflow step.",
+          });
+        }
+      } else {
+        // All other relationships must connect two existing workflow steps.
+        if (!fromExists) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["relationships", index, "from"],
+            message: `Relationship references unknown step "${relationship.from}".`,
+          });
+        }
+
+        if (!toExists) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["relationships", index, "to"],
+            message: `Relationship references unknown step "${relationship.to}".`,
+          });
+        }
       }
     });
   });

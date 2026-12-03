@@ -49,6 +49,71 @@ describe("content integrity", () => {
     expect(validateContentIntegrity(tempDirectory)).toEqual([]);
   });
 
+  it("detects workflow references to unknown agent IDs", () => {
+    setup();
+
+    writeJson("agents/Prepare-Phase/en.json", [
+      {
+        id: "known-agent",
+        locale: "en",
+        title: "Known agent",
+        summary: "Test agent",
+        status: "draft",
+        category: "testing",
+        tags: [],
+        createdAt: "2026-01-01T00:00:00Z",
+        updatedAt: "2026-01-01T00:00:00Z",
+        purpose: "Testing",
+        capabilities: [],
+        inputs: [],
+        outputs: [],
+        autonomyLevel: "manual",
+        riskLevel: "low",
+        requiredPermissions: [],
+        prohibitedActions: [],
+        humanApprovalRequired: false,
+        autonomyCode: "D",
+      },
+    ]);
+
+    writeJson("workflows/en.json", [
+      {
+        id: "test-workflow",
+        locale: "en",
+        title: "Test workflow",
+        summary: "Test workflow",
+        status: "draft",
+        category: "testing",
+        tags: [],
+        createdAt: "2026-01-01T00:00:00Z",
+        updatedAt: "2026-01-01T00:00:00Z",
+        trigger: "Testing",
+        prerequisites: [],
+        steps: [
+          {
+            id: "step-one",
+            sequence: 1,
+            title: "Step one",
+            description: "Testing",
+            owner: "agent",
+            agentIds: ["missing-agent"],
+            inputs: [],
+            outputs: [],
+            requiresApproval: false,
+          },
+        ],
+        expectedOutputs: [],
+        riskLevel: "low",
+      },
+    ]);
+
+    expect(
+      validateContentIntegrity(tempDirectory).some((issue) =>
+        issue.message.includes('unknown agent ID "missing-agent"')
+      )
+    ).toBe(true);
+  });
+
   it("detects invalid JSON", () => {
     setup();
 
