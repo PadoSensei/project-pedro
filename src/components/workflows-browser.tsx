@@ -6,10 +6,12 @@ import { Search, SlidersHorizontal } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import type { Locale, WorkflowContent } from "../../lib/content/schemas";
+import type { WorkflowView } from "../../lib/workflow-views";
 
 type Props = {
   lang: Locale;
   workflows: WorkflowContent[];
+  workflowViews: WorkflowView[];
 };
 
 const labels = {
@@ -23,13 +25,19 @@ const labels = {
     risk: "Risk",
     status: "Status",
     all: "All",
-    count: "workflows",
-    noResults: "No workflows match your search.",
+    count: "entries",
+    noResults: "No workflows or operational views match your search.",
     noWorkflows: "No workflows have been added for this language yet.",
     steps: "steps",
     trigger: "Trigger",
     outputs: "Expected outputs",
     view: "View workflow",
+    operationalViews: "Operational Views",
+    operationalViewsDescription:
+      "Focused views derived from the complete Pedro client lifecycle workflow.",
+    focusedView: "Focused view",
+    derivedFrom: "Derived from Pedro Client Lifecycle",
+    viewPath: "View operational path",
     risks: {
       low: "Low",
       medium: "Medium",
@@ -52,13 +60,19 @@ const labels = {
     risk: "Risco",
     status: "Status",
     all: "Todos",
-    count: "fluxos",
-    noResults: "Nenhum fluxo corresponde à sua busca.",
+    count: "itens",
+    noResults: "Nenhum fluxo ou visão operacional corresponde à sua busca.",
     noWorkflows: "Ainda não há fluxos cadastrados neste idioma.",
     steps: "etapas",
     trigger: "Gatilho",
     outputs: "Resultados esperados",
     view: "Ver fluxo",
+    operationalViews: "Visões Operacionais",
+    operationalViewsDescription:
+      "Visões específicas derivadas do fluxo completo do ciclo de vida do cliente Pedro.",
+    focusedView: "Visão específica",
+    derivedFrom: "Derivado de Pedro Client Lifecycle",
+    viewPath: "Ver fluxo operacional",
     risks: {
       low: "Baixo",
       medium: "Médio",
@@ -80,12 +94,15 @@ function normalize(value: string) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-export function WorkflowsBrowser({ lang, workflows }: Props) {
+export function WorkflowsBrowser({ lang, workflows, workflowViews }: Props) {
   const t = labels[lang];
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [risk, setRisk] = useState("all");
   const [status, setStatus] = useState("all");
+
+  const query = normalize(search.trim());
 
   const categories = useMemo(
     () => [...new Set(workflows.map((workflow) => workflow.category))].sort(),
@@ -93,8 +110,6 @@ export function WorkflowsBrowser({ lang, workflows }: Props) {
   );
 
   const filtered = useMemo(() => {
-    const query = normalize(search.trim());
-
     return workflows.filter((workflow) => {
       const searchable = normalize(
         [
@@ -113,9 +128,21 @@ export function WorkflowsBrowser({ lang, workflows }: Props) {
         (status === "all" || workflow.status === status)
       );
     });
-  }, [workflows, search, category, risk, status]);
+  }, [workflows, query, category, risk, status]);
 
-  if (workflows.length === 0) {
+  const filteredViews = useMemo(() => {
+    return workflowViews.filter((view) => {
+      const searchable = normalize(
+        [view.title, view.summary, ...view.stepIds].join(" ")
+      );
+
+      return !query || searchable.includes(query);
+    });
+  }, [workflowViews, query]);
+
+  const totalEntries = filtered.length + filteredViews.length;
+
+  if (workflows.length === 0 && workflowViews.length === 0) {
     return (
       <main className="mx-auto w-full max-w-7xl space-y-6">
         <header className="space-y-2">
@@ -151,9 +178,7 @@ export function WorkflowsBrowser({ lang, workflows }: Props) {
           </div>
 
           <div className="rounded-lg border px-3 py-2 text-sm">
-            <span className="font-semibold tabular-nums">
-              {filtered.length}
-            </span>{" "}
+            <span className="font-semibold tabular-nums">{totalEntries}</span>{" "}
             {t.count}
           </div>
         </div>
@@ -224,62 +249,128 @@ export function WorkflowsBrowser({ lang, workflows }: Props) {
         </div>
       </section>
 
-      {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-          {t.noResults}
+      {/* Canonical workflows */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xl font-semibold">Workflows</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Complete operational processes.
+          </p>
         </div>
-      ) : (
-        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((workflow) => (
-            <Link
-              key={workflow.id}
-              href={`/${lang}/workflows/${workflow.id}`}
-              className="group flex h-full flex-col rounded-xl border p-5 transition-colors hover:border-foreground/30 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="font-semibold leading-snug group-hover:underline">
-                  {workflow.title}
-                </h2>
-                <span className="shrink-0 rounded-full border px-2.5 py-1 text-xs">
-                  {t.risks[workflow.riskLevel]}
-                </span>
-              </div>
 
-              <p className="mt-3 text-sm text-muted-foreground">
-                {workflow.summary}
-              </p>
-
-              <div className="mt-4 space-y-3 text-sm">
-                <div>
-                  <p className="text-xs font-semibold uppercase text-muted-foreground">
-                    {t.trigger}
-                  </p>
-                  <p className="mt-1">{workflow.trigger}</p>
+        {filtered.length === 0 ? (
+          <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+            {t.noResults}
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((workflow) => (
+              <Link
+                key={workflow.id}
+                href={`/${lang}/workflows/${workflow.id}`}
+                className="group flex h-full flex-col rounded-xl border p-5 transition-colors hover:border-foreground/30 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold leading-snug group-hover:underline">
+                    {workflow.title}
+                  </h3>
+                  <span className="shrink-0 rounded-full border px-2.5 py-1 text-xs">
+                    {t.risks[workflow.riskLevel]}
+                  </span>
                 </div>
 
-                <div>
-                  <p className="text-xs font-semibold uppercase text-muted-foreground">
-                    {t.outputs}
-                  </p>
-                  <p className="mt-1 text-muted-foreground">
-                    {workflow.expectedOutputs.length}
-                  </p>
-                </div>
-              </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {workflow.summary}
+                </p>
 
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-                <span className="rounded-full bg-muted px-2.5 py-1 text-xs">
-                  {workflow.steps.length} {t.steps}
-                </span>
-                <span className="rounded-full border px-2.5 py-1 text-xs">
-                  {t.statuses[workflow.status]}
-                </span>
-                <span className="ml-auto text-xs text-muted-foreground">
-                  {t.view} →
-                </span>
-              </div>
-            </Link>
-          ))}
+                <div className="mt-4 space-y-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold uppercase text-muted-foreground">
+                      {t.trigger}
+                    </p>
+                    <p className="mt-1">{workflow.trigger}</p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-semibold uppercase text-muted-foreground">
+                      {t.outputs}
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      {workflow.expectedOutputs.length}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  <span className="rounded-full bg-muted px-2.5 py-1 text-xs">
+                    {workflow.steps.length} {t.steps}
+                  </span>
+                  <span className="rounded-full border px-2.5 py-1 text-xs">
+                    {t.statuses[workflow.status]}
+                  </span>
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    {t.view} →
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Derived operational views */}
+      {workflowViews.length > 0 && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-semibold">{t.operationalViews}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t.operationalViewsDescription}
+            </p>
+          </div>
+
+          {filteredViews.length === 0 ? (
+            <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+              {t.noResults}
+            </div>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {filteredViews.map((view) => (
+                <Link
+                  key={view.id}
+                  href={`/${lang}/workflows/${view.sourceWorkflowId}?view=${view.id}`}
+                  className="group flex h-full flex-col rounded-xl border border-dashed p-5 transition-colors hover:border-foreground/40 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-semibold leading-snug group-hover:underline">
+                      {view.title}
+                    </h3>
+                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs">
+                      {t.focusedView}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {view.summary}
+                  </p>
+
+                  <div className="mt-4">
+                    <p className="text-xs font-semibold uppercase text-muted-foreground">
+                      {t.derivedFrom}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto flex items-center gap-2 pt-5">
+                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs">
+                      {view.stepIds.length} {t.steps}
+                    </span>
+                    <span className="ml-auto text-xs text-muted-foreground">
+                      {t.viewPath} →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       )}
     </main>
