@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WorkflowMap } from "@/components/workflow-map";
 
 import type {
   AgentContent,
@@ -66,6 +67,7 @@ const copy = {
     },
     relatedAgents: "Related agents",
     noAgents: "No agent references are assigned to this step.",
+    noSteps: "No workflow steps available.",
   },
   pt: {
     back: "Voltar aos fluxos de trabalho",
@@ -118,6 +120,7 @@ const copy = {
     },
     relatedAgents: "Agentes relacionados",
     noAgents: "Nenhuma referência de agente foi atribuída a esta etapa.",
+    noSteps: "Nenhuma etapa disponível neste fluxo.",
   },
 };
 
@@ -477,6 +480,15 @@ export function WorkflowDetail({
           </div>
         )}
       </section>
+
+      {/* Visual workflow map */}
+      <WorkflowMap
+        lang={lang}
+        trigger={workflow.trigger}
+        steps={sortedSteps}
+        relationships={workflow.relationships ?? []}
+        agents={agents}
+      />
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">

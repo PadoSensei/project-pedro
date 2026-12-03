@@ -1,0 +1,776 @@
+[
+  {
+    "id": "pedro-client-lifecycle",
+    "locale": "pt",
+    "title": "Ciclo de Vida do Cliente do Pedro",
+    "summary": "O ciclo de vida completo do cliente, desde a triagem e integração até o planejamento de campanhas, lançamento, mensuração, otimização, relatórios e o próximo ciclo do cliente.",
+    "status": "draft",
+    "category": "client-lifecycle",
+    "tags": [
+      "client-lifecycle",
+      "paid-media",
+      "google-ads",
+      "meta-ads",
+      "operations"
+    ],
+    "createdAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "trigger": "Um lead qualificado entra no pipeline de clientes do Pedro.",
+    "prerequisites": [
+      "As informações do lead estão disponíveis.",
+      "O lead pode ser avaliado quanto à adequação de orçamento e canais."
+    ],
+    "steps": [
+      {
+        "id": "step-01-triage-proposal",
+        "sequence": 1,
+        "title": "Triagem e proposta",
+        "description": "Pedro avalia o lead recebido, responde usando o template aprovado e propõe preços por canal.",
+        "owner": "human",
+        "agentIds": ["lead-reply-drafter", "proposal-contract-drafter"],
+        "inputs": [
+          "referral_lead_record",
+          "approved_reply_template",
+          "client_business_brief"
+        ],
+        "outputs": ["draft_lead_reply", "draft_proposal", "draft_contract"],
+        "requiresApproval": true,
+        "humanAction": "Pedro revisa o lead, a precificação e a proposta antes de enviar.",
+        "completionCriteria": [
+          "O lead foi triado.",
+          "A decisão da proposta foi tomada.",
+          "As informações comerciais necessárias estão disponíveis."
+        ]
+      },
+      {
+        "id": "step-02-enough-budget",
+        "sequence": 2,
+        "title": "Orçamento suficiente?",
+        "description": "Determinar se o orçamento proposto é suficiente para o escopo de canais pretendido. O limite de referência é de aproximadamente € 500 por canal.",
+        "owner": "human",
+        "agentIds": ["budget-channel-checker"],
+        "inputs": ["client_business_brief", "budget_channel_recommendation"],
+        "outputs": ["budget_channel_decision"],
+        "requiresApproval": true,
+        "humanAction": "Pedro decide se aceita o cliente, recusa ou oferece apenas a entrega de estruturação de campanha.",
+        "completionCriteria": ["A suficiência do orçamento foi decidida."]
+      },
+      {
+        "id": "step-03-which-channel",
+        "sequence": 3,
+        "title": "Qual canal?",
+        "description": "Determinar se o cliente usará o Google, o Meta ou ambos os canais.",
+        "owner": "human",
+        "inputs": ["budget_channel_decision", "client_business_brief"],
+        "outputs": ["approved_channel_scope"],
+        "requiresApproval": true,
+        "humanAction": "Pedro e o cliente selecionam Google, Meta ou ambos.",
+        "completionCriteria": ["O escopo de canais está registrado."]
+      },
+      {
+        "id": "step-04-onboarding-roas",
+        "sequence": 4,
+        "title": "Onboarding + ROAS",
+        "description": "Conduzir a sessão de onboarding cobrindo acesso às contas, permissões necessárias, informações do negócio e a economia mínima de ROAS.",
+        "owner": "human",
+        "agentIds": ["onboarding-coordinator", "roas-target-calculator"],
+        "inputs": [
+          "client_record",
+          "required_access_definition",
+          "client_economics_record"
+        ],
+        "outputs": [
+          "onboarding_status_record",
+          "access_request_record",
+          "roas_target_recommendation"
+        ],
+        "requiresApproval": true,
+        "humanAction": "Pedro e o cliente concluem a sessão de onboarding de 2 a 4 horas e resolvem informações ausentes de acesso ou margem.",
+        "completionCriteria": [
+          "O acesso necessário foi solicitado ou fornecido.",
+          "Os inputs de ROAS estão completos ou uma planilha de economia orientada foi fornecida.",
+          "O estado do onboarding está registrado."
+        ],
+        "timers": ["O onboarding normalmente leva de 1 a 3 dias."]
+      },
+      {
+        "id": "step-05-keywords",
+        "sequence": 5,
+        "title": "Palavras-chave",
+        "description": "Pesquisar intenção de busca, volume, termos negativos e concorrentes no Google como parte da trilha de planejamento do Google.",
+        "owner": "human",
+        "agentIds": ["keyword-researcher-google", "negative-keyword-builder"],
+        "inputs": [
+          "client_business_brief",
+          "approved_channel_scope",
+          "keyword_market_data",
+          "search_query_data"
+        ],
+        "outputs": [
+          "google_keyword_research",
+          "negative_keyword_recommendation"
+        ],
+        "requiresApproval": false,
+        "humanAction": "Pedro revisa a pesquisa e resolve termos ambíguos ou comercialmente sensíveis.",
+        "completionCriteria": [
+          "A pesquisa de palavras-chave está concluída.",
+          "As recomendações de palavras-chave negativas estão documentadas.",
+          "Termos ambíguos são explicitamente sinalizados."
+        ]
+      },
+      {
+        "id": "step-06-google-structure",
+        "sequence": 6,
+        "title": "Estrutura do Google",
+        "description": "Construir a estrutura de campanhas do Google em torno de categoria, margem, marca, geografia e regras de segmentação aprovadas. Os copies de anúncios são produzidos como parte deste trabalho de planejamento.",
+        "owner": "human",
+        "agentIds": ["google-structure-planner", "ad-copy-writer"],
+        "inputs": [
+          "client_business_brief",
+          "google_keyword_research",
+          "approved_channel_scope",
+          "approved_budget_plan"
+        ],
+        "outputs": ["google_campaign_structure_plan", "google_ad_copy_set"],
+        "requiresApproval": true,
+        "humanAction": "Pedro revisa a estrutura proposta para o Google e os copies.",
+        "completionCriteria": [
+          "A estrutura do Google está documentada.",
+          "Os copies de anúncios necessários estão preparados.",
+          "As premissas estruturais são explícitas."
+        ]
+      },
+      {
+        "id": "step-07-meta-budget-c1-c4",
+        "sequence": 7,
+        "title": "Orçamento para C1–C4?",
+        "description": "Determinar se o orçamento aprovado para o Meta suporta a estrutura de campanha C1–C4 pretendida.",
+        "owner": "human",
+        "agentIds": ["budget-channel-checker"],
+        "inputs": [
+          "approved_budget_plan",
+          "approved_meta_objectives",
+          "client_business_brief"
+        ],
+        "outputs": ["meta_budget_decision"],
+        "requiresApproval": true,
+        "humanAction": "Pedro decide se o orçamento disponível suporta a estrutura pretendida no Meta.",
+        "completionCriteria": [
+          "A suficiência do orçamento do Meta foi decidida."
+        ]
+      },
+      {
+        "id": "step-08-meta-structure",
+        "sequence": 8,
+        "title": "Estrutura do Meta",
+        "description": "Construir a arquitetura de campanhas do Meta, incluindo a estrutura exclusiva para C4 ou C1–C4 e o escopo de público aprovado.",
+        "owner": "human",
+        "agentIds": ["meta-strategy-planner"],
+        "inputs": [
+          "client_business_brief",
+          "approved_budget_plan",
+          "approved_meta_objectives",
+          "approved_audience_scope"
+        ],
+        "outputs": ["meta_campaign_strategy"],
+        "requiresApproval": true,
+        "humanAction": "Pedro revisa a estrutura do Meta e as premissas de público.",
+        "completionCriteria": [
+          "A estrutura do Meta está documentada.",
+          "O escopo de público está definido.",
+          "As premissas de orçamento estão documentadas."
+        ]
+      },
+      {
+        "id": "step-09-request-creatives",
+        "sequence": 9,
+        "title": "Solicitar criativos do cliente",
+        "description": "Solicitar os ativos criativos necessários para o Meta e orientar o cliente sobre a mensagem pretendida e o gancho inicial (hook).",
+        "owner": "human",
+        "agentIds": ["creative-brief-writer"],
+        "inputs": [
+          "meta_campaign_strategy",
+          "approved_brand_guidelines",
+          "approved_offer_information",
+          "existing_creative_assets"
+        ],
+        "outputs": ["creative_production_brief", "missing_asset_request"],
+        "requiresApproval": false,
+        "humanAction": "Pedro ou o cliente fornecem os ativos criativos necessários. Criativos fracos ou ausentes acionam um novo briefing ou uma produção cobrada separadamente.",
+        "completionCriteria": [
+          "Os ativos criativos necessários foram recebidos ou existe uma decisão de produção documentada."
+        ]
+      },
+      {
+        "id": "step-10-configure-tags",
+        "sequence": 10,
+        "title": "Configurar tags",
+        "description": "Configurar o rastreamento através do GTM, Stape, GA4, Google Ads e Meta. Este trabalho começa assim que o acesso necessário estiver disponível e corre em paralelo com o planejamento de canais.",
+        "owner": "system",
+        "agentIds": ["tracking-spec-writer"],
+        "inputs": [
+          "client_business_brief",
+          "approved_tracking_requirements",
+          "campaign_structure_plan",
+          "conversion_requirements"
+        ],
+        "outputs": ["tracking_implementation_spec"],
+        "requiresApproval": true,
+        "humanAction": "Um operador técnico humano ou terceiro implementa a configuração de rastreamento.",
+        "completionCriteria": [
+          "A implementação do rastreamento foi concluída pelo operador técnico responsável.",
+          "As evidências de rastreamento necessárias estão disponíveis para validação."
+        ],
+        "timers": [
+          "O rastreamento começa assim que o acesso necessário estiver disponível."
+        ]
+      },
+      {
+        "id": "step-11-client-approval",
+        "sequence": 11,
+        "title": "Aprovado pelo cliente?",
+        "description": "Obter a aprovação do cliente para a estrutura da campanha, títulos, palavras-chave negativas e outputs relevantes de planejamento do Google e Meta.",
+        "owner": "human",
+        "agentIds": ["approval-pack-assembler"],
+        "inputs": [
+          "google_campaign_structure_plan",
+          "google_keyword_research",
+          "negative_keyword_recommendation",
+          "google_ad_copy_set",
+          "meta_campaign_strategy",
+          "creative_production_brief",
+          "tracking_implementation_spec"
+        ],
+        "outputs": ["campaign_approval_pack", "approved_campaign_package"],
+        "requiresApproval": true,
+        "humanAction": "O cliente aprova o pacote de planejamento. Se rejeitado, Pedro ajusta a estrutura e a reenvia.",
+        "completionCriteria": [
+          "Os artefatos de planejamento necessários estão presentes.",
+          "A aprovação do cliente está explicitamente registrada."
+        ]
+      },
+      {
+        "id": "step-12-assembly",
+        "sequence": 12,
+        "title": "Montagem",
+        "description": "Construir as estruturas de campanha aprovadas no Google e Meta e revisar as construções resultantes antes da ativação.",
+        "owner": "human",
+        "agentIds": [
+          "google-campaign-builder",
+          "meta-campaign-builder",
+          "audience-builder",
+          "pre-launch-checker"
+        ],
+        "inputs": [
+          "campaign_approval_pack",
+          "approved_google_campaign_structure",
+          "approved_meta_campaign_strategy",
+          "approved_audience_scope",
+          "approved_budget_plan",
+          "approved_creative_assets",
+          "approved_tracking_spec"
+        ],
+        "outputs": [
+          "google_campaign_build",
+          "meta_campaign_build",
+          "audience_build",
+          "pre_launch_check_result"
+        ],
+        "requiresApproval": true,
+        "humanAction": "Pedro revisa as construções das campanhas. Itens ausentes do cliente são agrupados em uma única mensagem e resolvidos antes de continuar.",
+        "completionCriteria": [
+          "As construções de campanha necessárias existem.",
+          "As verificações pré-lançamento são aprovadas.",
+          "Os inputs pendentes do cliente são resolvidos."
+        ]
+      },
+      {
+        "id": "step-13-activate-notify",
+        "sequence": 13,
+        "title": "Ativar e notificar o cliente",
+        "description": "Ativar as campanhas aprovadas, confirmar que as tags estão posicionadas e notificar o cliente de que as campanhas estão no ar.",
+        "owner": "human",
+        "agentIds": ["change-executor", "client-message-drafter"],
+        "inputs": [
+          "google_campaign_build",
+          "meta_campaign_build",
+          "pre_launch_check_result",
+          "tracking_implementation_spec"
+        ],
+        "outputs": [
+          "campaign_activation_record",
+          "client_activation_notification"
+        ],
+        "requiresApproval": true,
+        "humanAction": "Pedro realiza ou autoriza a ativação final da campanha e a notificação do cliente.",
+        "completionCriteria": [
+          "A ativação da campanha está registrada.",
+          "O cliente foi notificado.",
+          "O temporizador de validação de rastreamento foi agendado."
+        ],
+        "timers": [
+          "Aguardar aproximadamente 3 a 4 dias antes da validação inicial de conversões."
+        ]
+      },
+      {
+        "id": "step-14-conversions-validation",
+        "sequence": 14,
+        "title": "Conversões em 3–4 dias?",
+        "description": "Validar se pelo menos uma conversão de teste está sendo registrada corretamente após o lançamento.",
+        "owner": "human",
+        "agentIds": ["tracking-validator"],
+        "inputs": [
+          "campaign_activation_record",
+          "tracking_implementation_spec",
+          "conversion_records",
+          "tracking_alerts"
+        ],
+        "outputs": ["tracking_validation_result"],
+        "requiresApproval": false,
+        "humanAction": "Se as conversões estiverem faltando ou o rastreamento estiver incorreto, o operador técnico responsável investiga tags, alterações no site, contagem duplicada, valores fixos e alertas relacionados.",
+        "completionCriteria": [
+          "O rastreamento foi validado ou uma falha de rastreamento documentada foi escalada.",
+          "A contagem de conversões é verificada antes do julgamento de performance."
+        ],
+        "timers": [
+          "A validação inicial ocorre aproximadamente 3 a 4 dias após a ativação."
+        ]
+      },
+      {
+        "id": "step-15-analysis",
+        "sequence": 15,
+        "title": "Análise",
+        "description": "Analisar tráfego, CTR, conversões, investimento e outros indicadores de performance em relação ao período anterior apropriado. Monitorar alertas configurados e dados de vendas offline, quando aplicável.",
+        "owner": "human",
+        "agentIds": [
+          "daily-monitor",
+          "offline-sales-uploader",
+          "search-terms-reviewer",
+          "performance-analyst",
+          "meta-ad-reviewer"
+        ],
+        "inputs": [
+          "google_ads_performance",
+          "meta_ads_performance",
+          "ga4_performance_records",
+          "conversion_records",
+          "offline_sales_records",
+          "search_query_data",
+          "client_reporting_requirements"
+        ],
+        "outputs": [
+          "daily_monitor_result",
+          "offline_sales_status",
+          "search_terms_review_result",
+          "performance_analysis",
+          "meta_ad_review_result",
+          "seasonal_event_record"
+        ],
+        "requiresApproval": false,
+        "humanAction": "Pedro revisa alertas materiais e informações de vendas offline fornecidas pelo cliente quando necessário.",
+        "completionCriteria": [
+          "A performance foi analisada.",
+          "Os alertas configurados foram avaliados.",
+          "O status de vendas offline é conhecido onde aplicável."
+        ],
+        "timers": [
+          "A primeira análise ocorre aproximadamente 5 a 7 dias após a ativação.",
+          "A análise de rotina continua semanalmente."
+        ]
+      },
+      {
+        "id": "step-16-client-meeting",
+        "sequence": 16,
+        "title": "Reunião com o cliente",
+        "description": "Reunir-se com o cliente aproximadamente 10 dias após a ativação para revisar performance, contexto e decisões.",
+        "owner": "human",
+        "agentIds": ["client-message-drafter"],
+        "inputs": [
+          "performance_analysis",
+          "client_performance_report",
+          "meeting_notes"
+        ],
+        "outputs": ["meeting_notes", "approved_client_decisions"],
+        "requiresApproval": true,
+        "humanAction": "Pedro conduz a reunião com o cliente e registra as decisões e o contexto resultantes.",
+        "completionCriteria": [
+          "A reunião com o cliente foi concluída.",
+          "As decisões e o contexto relevante estão registrados."
+        ],
+        "timers": [
+          "O timing alvo da reunião é de aproximadamente 10 dias após a ativação."
+        ]
+      },
+      {
+        "id": "step-17-within-roas-target",
+        "sequence": 17,
+        "title": "Dentro da meta de ROAS?",
+        "description": "Determinar se a performance está dentro da meta de ROAS aprovada. Caso contrário, executar a cadeia de diagnóstico, desde a qualidade do tráfego até causas estratégicas.",
+        "owner": "human",
+        "agentIds": [
+          "performance-analyst",
+          "diagnosis-coordinator",
+          "landing-page-reviewer",
+          "competition-price-checker",
+          "cross-channel-checker",
+          "meta-ad-reviewer"
+        ],
+        "inputs": [
+          "performance_analysis",
+          "roas_targets",
+          "client_performance_report",
+          "meeting_notes"
+        ],
+        "outputs": ["roas_target_decision", "diagnosis_result"],
+        "requiresApproval": true,
+        "humanAction": "Pedro avalia a cadeia de diagnóstico e decide qual ação corretiva, se houver, deve ser tomada.",
+        "completionCriteria": [
+          "O status de ROAS está classificado.",
+          "Se estiver abaixo da meta, existe um resultado de diagnóstico ou um registro explícito de causa não resolvida."
+        ]
+      },
+      {
+        "id": "step-18-optimize-wait",
+        "sequence": 18,
+        "title": "Otimizar e aguardar",
+        "description": "Aplicar ações de otimização aprovadas, como alterações de lances, pausa de palavras-chave e redistribuição de orçamento, e então aguardar o período de aprendizado antes de julgar o resultado.",
+        "owner": "human",
+        "agentIds": ["change-executor", "performance-analyst"],
+        "inputs": [
+          "approved_change_record",
+          "campaign_state",
+          "diagnosis_result",
+          "roas_target_decision"
+        ],
+        "outputs": [
+          "change_execution_result",
+          "immutable_change_audit_record",
+          "optimization_recheck_timer"
+        ],
+        "requiresApproval": true,
+        "humanAction": "Pedro aprova o escopo de otimização proposto. O executor aplica apenas as alterações aprovadas e registra uma trilha de auditoria.",
+        "completionCriteria": [
+          "As alterações aprovadas são executadas ou explicitamente rejeitadas.",
+          "Existe um registro de auditoria de alterações imutável.",
+          "Um temporizador de reavaliação é agendado."
+        ],
+        "timers": [
+          "Aguardar aproximadamente 7 a 14 dias após um ajuste material antes de julgar o novo resultado."
+        ]
+      },
+      {
+        "id": "step-19-report",
+        "sequence": 19,
+        "title": "Relatório",
+        "description": "Produzir o relatório de performance periódico ou solicitado por canal e país, incluindo visões de marca e não-marca, e comparações entre GA4 e Google Ads quando aplicável.",
+        "owner": "human",
+        "agentIds": ["report-builder"],
+        "inputs": [
+          "google_ads_performance",
+          "meta_ads_performance",
+          "ga4_performance_records",
+          "roas_targets",
+          "reporting_period",
+          "client_reporting_requirements"
+        ],
+        "outputs": [
+          "client_performance_report",
+          "report_data_validation_result"
+        ],
+        "requiresApproval": false,
+        "humanAction": "Pedro revisa e entrega o relatório de acordo com o processo de comunicação com o cliente.",
+        "completionCriteria": [
+          "Os dados do relatório foram validados.",
+          "As dimensões de relatório necessárias estão presentes."
+        ],
+        "timers": [
+          "Os relatórios podem ser solicitados ou gerados a cada 15 dias."
+        ]
+      },
+      {
+        "id": "step-20-continue",
+        "sequence": 20,
+        "title": "Continuar?",
+        "description": "Decidir se o cliente continua, altera o canal ou encerra a prestação de serviços.",
+        "owner": "human",
+        "agentIds": ["client-message-drafter", "offboarding-agent"],
+        "inputs": [
+          "client_performance_report",
+          "approved_client_decisions",
+          "client_record"
+        ],
+        "outputs": ["continuation_decision", "offboarding_case"],
+        "requiresApproval": true,
+        "humanAction": "O cliente decide se continua, altera o canal ou encerra o engajamento; Pedro recomenda a opção apropriada.",
+        "completionCriteria": [
+          "Uma decisão de continuação, alteração de canal ou rescisão está registrada."
+        ]
+      },
+      {
+        "id": "step-21-budget",
+        "sequence": 21,
+        "title": "Orçamento?",
+        "description": "Decidir se aumenta, mantém ou reduz o orçamento usando as evidências de performance atuais e o calendário comercial.",
+        "owner": "human",
+        "agentIds": ["budget-advisor", "seasonal-calendar-watcher"],
+        "inputs": [
+          "budget_recommendation",
+          "budget_scenario_comparison",
+          "client_performance_report",
+          "seasonal_event_record",
+          "commercial_calendar"
+        ],
+        "outputs": ["approved_budget_decision", "next_cycle_plan"],
+        "requiresApproval": true,
+        "humanAction": "Pedro e o cliente decidem o próximo nível de orçamento e a direção comercial.",
+        "completionCriteria": [
+          "A decisão de orçamento está registrada.",
+          "As considerações do calendário comercial estão registradas onde relevante.",
+          "A direção do próximo ciclo está definida."
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "step-01-to-step-02",
+        "type": "dependency",
+        "from": "step-01-triage-proposal",
+        "to": "step-02-enough-budget",
+        "label": "Triagem concluída"
+      },
+      {
+        "id": "step-02-to-step-03",
+        "type": "decision",
+        "from": "step-02-enough-budget",
+        "to": "step-03-which-channel",
+        "condition": "Orçamento é suficiente"
+      },
+      {
+        "id": "step-03-to-google",
+        "type": "decision",
+        "from": "step-03-which-channel",
+        "to": "step-05-keywords",
+        "condition": "Google selecionado"
+      },
+      {
+        "id": "step-03-to-meta",
+        "type": "decision",
+        "from": "step-03-which-channel",
+        "to": "step-07-meta-budget-c1-c4",
+        "condition": "Meta selecionado"
+      },
+      {
+        "id": "step-03-to-onboarding",
+        "type": "dependency",
+        "from": "step-03-which-channel",
+        "to": "step-04-onboarding-roas",
+        "condition": "Escopo de canais confirmado"
+      },
+      {
+        "id": "step-04-to-google",
+        "type": "dependency",
+        "from": "step-04-onboarding-roas",
+        "to": "step-05-keywords",
+        "condition": "Google está no escopo e o acesso necessário está disponível"
+      },
+      {
+        "id": "step-04-to-meta",
+        "type": "dependency",
+        "from": "step-04-onboarding-roas",
+        "to": "step-07-meta-budget-c1-c4",
+        "condition": "Meta está no escopo e o acesso necessário está disponível"
+      },
+      {
+        "id": "step-04-to-tags",
+        "type": "external",
+        "from": "step-04-onboarding-roas",
+        "to": "step-10-configure-tags",
+        "label": "Acesso fica disponível"
+      },
+      {
+        "id": "step-05-to-step-06",
+        "type": "handoff",
+        "from": "step-05-keywords",
+        "to": "step-06-google-structure",
+        "label": "Pesquisa de palavras-chave do Google"
+      },
+      {
+        "id": "step-07-to-step-08",
+        "type": "decision",
+        "from": "step-07-meta-budget-c1-c4",
+        "to": "step-08-meta-structure",
+        "condition": "Orçamento do Meta é suficiente"
+      },
+      {
+        "id": "step-08-to-step-09",
+        "type": "handoff",
+        "from": "step-08-meta-structure",
+        "to": "step-09-request-creatives",
+        "label": "Estrutura do Meta pronta"
+      },
+      {
+        "id": "step-06-to-step-11",
+        "type": "handoff",
+        "from": "step-06-google-structure",
+        "to": "step-11-client-approval",
+        "label": "Planejamento do Google concluído"
+      },
+      {
+        "id": "step-09-to-step-11",
+        "type": "handoff",
+        "from": "step-09-request-creatives",
+        "to": "step-11-client-approval",
+        "label": "Planejamento do Meta e inputs criativos prontos"
+      },
+      {
+        "id": "step-10-to-step-11",
+        "type": "handoff",
+        "from": "step-10-configure-tags",
+        "to": "step-11-client-approval",
+        "label": "Especificação de rastreamento disponível"
+      },
+      {
+        "id": "step-11-to-step-12",
+        "type": "decision",
+        "from": "step-11-client-approval",
+        "to": "step-12-assembly",
+        "condition": "Cliente aprova o pacote"
+      },
+      {
+        "id": "step-11-to-step-11-return",
+        "type": "return",
+        "from": "step-11-client-approval",
+        "to": "step-11-client-approval",
+        "condition": "Cliente rejeita a estrutura ou solicita alterações"
+      },
+      {
+        "id": "step-12-to-step-12-return",
+        "type": "return",
+        "from": "step-12-assembly",
+        "to": "step-12-assembly",
+        "condition": "Itens necessários do cliente estão faltando"
+      },
+      {
+        "id": "step-12-to-step-13",
+        "type": "handoff",
+        "from": "step-12-assembly",
+        "to": "step-13-activate-notify",
+        "label": "Montagem e verificações pré-lançamento concluídas"
+      },
+      {
+        "id": "step-13-to-step-14",
+        "type": "timer",
+        "from": "step-13-activate-notify",
+        "to": "step-14-conversions-validation",
+        "label": "Aguardar de 3 a 4 dias"
+      },
+      {
+        "id": "step-14-to-step-15",
+        "type": "decision",
+        "from": "step-14-conversions-validation",
+        "to": "step-15-analysis",
+        "condition": "Rastreamento registra pelo menos uma conversão de teste válida"
+      },
+      {
+        "id": "step-14-to-step-14-return",
+        "type": "return",
+        "from": "step-14-conversions-validation",
+        "to": "step-14-conversions-validation",
+        "condition": "Nenhuma conversão válida ou problema de rastreamento detectado"
+      },
+      {
+        "id": "step-15-to-step-16",
+        "type": "timer",
+        "from": "step-15-analysis",
+        "to": "step-16-client-meeting",
+        "label": "Reunião inicial com o cliente por volta do 10º dia"
+      },
+      {
+        "id": "step-16-to-step-17",
+        "type": "decision",
+        "from": "step-16-client-meeting",
+        "to": "step-17-within-roas-target",
+        "label": "Revisar performance em relação à meta de ROAS"
+      },
+      {
+        "id": "step-17-to-step-19",
+        "type": "decision",
+        "from": "step-17-within-roas-target",
+        "to": "step-19-report",
+        "condition": "Dentro da meta de ROAS"
+      },
+      {
+        "id": "step-17-to-step-18",
+        "type": "decision",
+        "from": "step-17-within-roas-target",
+        "to": "step-18-optimize-wait",
+        "condition": "Abaixo da meta de ROAS e uma ação corretiva é identificada"
+      },
+      {
+        "id": "step-18-to-step-15",
+        "type": "timer",
+        "from": "step-18-optimize-wait",
+        "to": "step-15-analysis",
+        "label": "Aguardar de 7 a 14 dias para aprendizado e reavaliação"
+      },
+      {
+        "id": "step-20-to-step-03",
+        "type": "return",
+        "from": "step-20-continue",
+        "to": "step-03-which-channel",
+        "condition": "Cliente altera o canal"
+      },
+      {
+        "id": "step-20-to-step-21",
+        "type": "decision",
+        "from": "step-20-continue",
+        "to": "step-21-budget",
+        "condition": "Cliente continua"
+      },
+      {
+        "id": "step-20-to-offboarding",
+        "type": "return",
+        "from": "step-20-continue",
+        "to": "step-20-continue",
+        "condition": "Cliente encerra o engajamento; aviso prévio de 30 dias e processo de offboarding iniciados"
+      },
+      {
+        "id": "commercial-calendar-to-step-21",
+        "type": "external",
+        "from": "commercial-calendar",
+        "to": "step-21-budget",
+        "label": "Black Friday, Natal, coleções, ofertas"
+      },
+      {
+        "id": "step-21-to-step-18",
+        "type": "timer",
+        "from": "step-21-budget",
+        "to": "step-18-optimize-wait",
+        "label": "Novo ciclo começa"
+      }
+    ],
+    "expectedOutputs": [
+      "approved_budget_decision",
+      "next_cycle_plan",
+      "client_performance_report",
+      "immutable_change_audit_record",
+      "workflow_completion_record"
+    ],
+    "riskLevel": "high",
+    "integrationRefs": ["google-ads", "meta-ads", "gtm", "stape", "ga4"],
+    "failureHandling": "As falhas permanecem anexadas à etapa operacional afetada e retornam através de relacionamentos explícitos de fluxo de trabalho. Bloqueios do lado do cliente são escalados para o cliente; falhas técnicas de rastreamento retornam para a validação de rastreamento; planejamentos rejeitados retornam para a aprovação; alterações de otimização aguardam de 7 a 14 dias antes do próximo julgamento de performance.",
+    "relatedIds": [
+      "keyword-researcher-google",
+      "google-structure-planner",
+      "meta-strategy-planner",
+      "approval-pack-assembler",
+      "google-campaign-builder",
+      "meta-campaign-builder",
+      "tracking-validator",
+      "performance-analyst",
+      "report-builder",
+      "budget-advisor",
+      "lifecycle-orchestrator"
+    ]
+  }
+]
