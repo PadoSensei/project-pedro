@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { WorkflowMap } from "@/components/workflow-map";
+import { getWorkflowViewData } from "@/components/workflow-map/graph/get-workflow-view";
+
+import { getWorkflowView, getWorkflowViews } from "../../lib/workflow-views";
 
 import type {
   AgentContent,
@@ -13,6 +16,7 @@ type WorkflowDetailProps = {
   lang: Locale;
   workflow: WorkflowContent;
   agents: AgentContent[];
+  viewId?: string;
 };
 
 const copy = {
@@ -68,6 +72,12 @@ const copy = {
     relatedAgents: "Related agents",
     noAgents: "No agent references are assigned to this step.",
     noSteps: "No workflow steps available.",
+    operationalViews: "Operational views",
+    operationalViewsDescription:
+      "Focused views derived from this workflow. The full lifecycle remains the source of truth.",
+    derivedFrom: "Derived from the full workflow",
+    viewSteps: "steps",
+    viewBack: "Back to full workflow",
   },
   pt: {
     back: "Voltar aos fluxos de trabalho",
@@ -121,6 +131,12 @@ const copy = {
     relatedAgents: "Agentes relacionados",
     noAgents: "Nenhuma referência de agente foi atribuída a esta etapa.",
     noSteps: "Nenhuma etapa disponível neste fluxo.",
+    operationalViews: "Visões operacionais",
+    operationalViewsDescription:
+      "Visões focadas derivadas deste fluxo. O ciclo de vida completo continua sendo a fonte principal.",
+    derivedFrom: "Derivado do fluxo completo",
+    viewSteps: "etapas",
+    viewBack: "Voltar ao fluxo completo",
   },
 };
 
@@ -366,12 +382,26 @@ export function WorkflowDetail({
   lang,
   workflow,
   agents,
+  viewId,
 }: WorkflowDetailProps) {
   const t = copy[lang];
 
   const sortedSteps = [...workflow.steps].sort(
     (a, b) => a.sequence - b.sequence
   );
+
+  const operationalViews = getWorkflowViews(workflow.id);
+  const selectedView = viewId
+    ? getWorkflowView(workflow.id, viewId)
+    : undefined;
+
+  const viewData = selectedView
+    ? getWorkflowViewData(workflow, selectedView)
+    : undefined;
+
+  const displayedSteps = viewData?.steps ?? sortedSteps;
+  const displayedRelationships =
+    viewData?.relationships ?? workflow.relationships ?? [];
 
   const statusLabels = {
     draft: t.draft,
@@ -409,10 +439,10 @@ export function WorkflowDetail({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <h1 className="text-3xl font-semibold tracking-tight">
-              {workflow.title}
+              {selectedView?.title ?? workflow.title}
             </h1>
             <p className="max-w-3xl text-muted-foreground">
-              {workflow.summary}
+              {selectedView?.summary ?? workflow.summary}
             </p>
           </div>
 
@@ -420,6 +450,21 @@ export function WorkflowDetail({
             {statusLabels[workflow.status]}
           </span>
         </div>
+
+        {selectedView && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/20 bg-muted/40 p-4">
+            <div>
+              <p className="text-sm font-medium">{t.derivedFrom}</p>
+              <p className="text-sm text-muted-foreground">{workflow.title}</p>
+            </div>
+            <Link
+              href={`/${lang}/workflows/${workflow.id}`}
+              className="text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
+            >
+              {t.viewBack}
+            </Link>
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-2">
           {workflow.tags.map((tag) => (
@@ -442,51 +487,93 @@ export function WorkflowDetail({
         </div>
       </header>
 
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">{t.overview}</h2>
-
-        <div className="rounded-xl border p-5">
-          <h3 className="font-medium">{t.trigger}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {workflow.trigger}
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border p-5">
-            <ItemList title={t.prerequisites} items={workflow.prerequisites} />
-          </div>
-
-          <div className="rounded-xl border p-5">
-            <ItemList
-              title={t.expectedOutputs}
-              items={workflow.expectedOutputs}
-            />
-          </div>
-        </div>
-
-        {workflow.integrationRefs && (
-          <div className="rounded-xl border p-5">
-            <ItemList title={t.integrations} items={workflow.integrationRefs} />
-          </div>
-        )}
-
-        {workflow.failureHandling && (
-          <div className="rounded-xl border p-5">
-            <h3 className="font-medium">{t.failureHandling}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {workflow.failureHandling}
+      {!selectedView && operationalViews.length > 0 && (
+        <section className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-semibold">{t.operationalViews}</h2>
+            <p className="text-sm text-muted-foreground">
+              {t.operationalViewsDescription}
             </p>
           </div>
-        )}
-      </section>
 
-      {/* Visual workflow map */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {operationalViews.map((view) => (
+              <Link
+                key={view.id}
+                href={`/${lang}/workflows/${workflow.id}?view=${view.id}`}
+                className="group rounded-xl border p-4 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <h3 className="font-semibold group-hover:underline">
+                  {view.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {view.summary}
+                </p>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {view.stepIds.length} {t.viewSteps}
+                  <span className="ml-2" aria-hidden="true">
+                    →
+                  </span>
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!selectedView && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold">{t.overview}</h2>
+
+          <div className="rounded-xl border p-5">
+            <h3 className="font-medium">{t.trigger}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {workflow.trigger}
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border p-5">
+              <ItemList
+                title={t.prerequisites}
+                items={workflow.prerequisites}
+              />
+            </div>
+
+            <div className="rounded-xl border p-5">
+              <ItemList
+                title={t.expectedOutputs}
+                items={workflow.expectedOutputs}
+              />
+            </div>
+          </div>
+
+          {workflow.integrationRefs && (
+            <div className="rounded-xl border p-5">
+              <ItemList
+                title={t.integrations}
+                items={workflow.integrationRefs}
+              />
+            </div>
+          )}
+
+          {workflow.failureHandling && (
+            <div className="rounded-xl border p-5">
+              <h3 className="font-medium">{t.failureHandling}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {workflow.failureHandling}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
       <WorkflowMap
+        key={selectedView?.id ?? "full-workflow"}
         lang={lang}
         trigger={workflow.trigger}
-        steps={sortedSteps}
-        relationships={workflow.relationships ?? []}
+        steps={displayedSteps}
+        relationships={displayedRelationships}
         agents={agents}
       />
 
@@ -494,12 +581,12 @@ export function WorkflowDetail({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-xl font-semibold">{t.workflowSteps}</h2>
           <span className="text-sm text-muted-foreground">
-            {workflow.steps.length} {t.step.toLocaleLowerCase()}
+            {displayedSteps.length} {t.step.toLocaleLowerCase()}
           </span>
         </div>
 
         <div className="space-y-4">
-          {sortedSteps.map((step, index) => (
+          {displayedSteps.map((step, index) => (
             <StepCard
               key={step.id}
               step={step}
@@ -511,16 +598,16 @@ export function WorkflowDetail({
         </div>
       </section>
 
-      {workflow.relationships && workflow.relationships.length > 0 && (
+      {displayedRelationships.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">{t.relationships}</h2>
 
           <div className="grid gap-3">
-            {workflow.relationships.map((relationship) => (
+            {displayedRelationships.map((relationship) => (
               <RelationshipCard
                 key={relationship.id}
                 relationship={relationship}
-                steps={sortedSteps}
+                steps={displayedSteps}
                 lang={lang}
               />
             ))}
@@ -528,7 +615,7 @@ export function WorkflowDetail({
         </section>
       )}
 
-      {relatedAgents.length > 0 && (
+      {relatedAgents.length > 0 && !selectedView && (
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">{t.relatedAgents}</h2>
 

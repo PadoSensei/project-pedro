@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { getAllWorkflows } from "../../../../lib/content";
+import { getWorkflowViews } from "../../../../lib/workflow-views";
 import type { Locale } from "../../../../lib/content/schemas";
 import { WorkflowsBrowser } from "@/components/workflows-browser";
 
@@ -20,8 +21,15 @@ async function WorkflowsPageContent({
 
   const lang = rawLang as Locale;
   const workflows = getAllWorkflows(lang);
+  const workflowViews = getWorkflowViews("pedro-client-lifecycle");
 
-  return <WorkflowsBrowser lang={lang} workflows={workflows} />;
+  return (
+    <WorkflowsBrowser
+      lang={lang}
+      workflows={workflows}
+      workflowViews={workflowViews}
+    />
+  );
 }
 
 export default function WorkflowsPage({
