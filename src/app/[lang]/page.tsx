@@ -70,22 +70,22 @@ async function HomePageContent({
   const t = translations[lang];
 
   const sections = [
-    {
-      key: "docs",
-      title: t.docs,
-      description: t.docsDescription,
-      count: getDocSlugs(lang).length,
-      href: `/${lang}/docs`,
-      icon: BookOpen,
-    },
-    {
-      key: "rules",
-      title: t.rules,
-      description: t.rulesDescription,
-      count: getRules(lang).length,
-      href: `/${lang}/rules`,
-      icon: ShieldCheck,
-    },
+    // {
+    //   key: "docs",
+    //   title: t.docs,
+    //   description: t.docsDescription,
+    //   count: getDocSlugs(lang).length,
+    //   href: `/${lang}/docs`,
+    //   icon: BookOpen,
+    // },
+    // {
+    //   key: "rules",
+    //   title: t.rules,
+    //   description: t.rulesDescription,
+    //   count: getRules(lang).length,
+    //   href: `/${lang}/rules`,
+    //   icon: ShieldCheck,
+    // },
     {
       key: "agents",
       title: t.agents,
