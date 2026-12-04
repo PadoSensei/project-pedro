@@ -56,8 +56,8 @@ const navigation = {
 
 const items = [
   { key: "dashboard", path: "", icon: LayoutDashboard },
-  { key: "docs", path: "/docs", icon: BookOpen },
-  { key: "rules", path: "/rules", icon: ShieldCheck },
+  // { key: "docs", path: "/docs", icon: BookOpen },
+  // { key: "rules", path: "/rules", icon: ShieldCheck },
   { key: "agents", path: "/agents", icon: Bot },
   { key: "workflows", path: "/workflows", icon: GitBranch },
 ] as const;
