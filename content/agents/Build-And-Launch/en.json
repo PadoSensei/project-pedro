@@ -3,13 +3,13 @@
     "id": "google-campaign-builder",
     "locale": "en",
     "title": "Google Campaign Builder",
-    "summary": "Builds approved Google campaign structures in paused state or prepares Google Ads Editor import sheets.",
+    "summary": "Builds approved Google campaign structures in paused state or prepares Google Ads Editor import sheets under supervised autonomy.",
     "status": "draft",
     "category": "build-and-launch",
     "tags": ["google-ads", "campaigns", "build", "launch"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Translate an approved Google campaign package into a paused campaign build or a validated Google Ads Editor import artifact.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Translate an approved Google campaign package into a paused campaign build or a validated Google Ads Editor import artifact under supervised oversight.",
     "capabilities": [
       "Read approved campaign structures",
       "Build campaign entities",
@@ -25,8 +25,8 @@
       "approved_tracking_spec"
     ],
     "outputs": ["google_campaign_build", "google_ads_editor_sheet"],
-    "autonomyLevel": "autonomous",
-    "autonomyCode": "A",
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
     "riskLevel": "high",
     "requiredPermissions": [
       "read:campaign_approval_pack",
@@ -43,7 +43,7 @@
       "Change approved targeting or structure",
       "Bypass the approval record"
     ],
-    "humanApprovalRequired": false,
+    "humanApprovalRequired": true,
     "limitations": [
       "Builds must remain paused unless a separate approved activation action exists.",
       "The agent does not replace the final human campaign activation step."
@@ -53,13 +53,13 @@
     "id": "meta-campaign-builder",
     "locale": "en",
     "title": "Meta Campaign Builder",
-    "summary": "Builds approved Meta campaign structures and naming conventions without independently activating campaigns.",
+    "summary": "Builds approved Meta campaign structures and naming conventions under supervised autonomy without independently activating campaigns.",
     "status": "draft",
     "category": "build-and-launch",
     "tags": ["meta-ads", "campaigns", "build", "launch"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Translate an approved Meta campaign strategy into the defined campaign, ad set, and ad structure while preserving approved settings.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Translate an approved Meta campaign strategy into the defined campaign, ad set, and ad structure while preserving approved settings under supervised oversight.",
     "capabilities": [
       "Read approved Meta campaign strategy",
       "Build campaign structures",
@@ -75,8 +75,8 @@
       "approved_creative_assets"
     ],
     "outputs": ["meta_campaign_build"],
-    "autonomyLevel": "autonomous",
-    "autonomyCode": "A",
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
     "riskLevel": "high",
     "requiredPermissions": [
       "read:campaign_approval_pack",
@@ -93,7 +93,7 @@
       "Change approved targeting",
       "Modify approved creative requirements"
     ],
-    "humanApprovalRequired": false,
+    "humanApprovalRequired": true,
     "limitations": [
       "The builder prepares the approved structure but does not perform final activation.",
       "Platform recommendations must not silently alter the approved configuration."
@@ -103,13 +103,13 @@
     "id": "audience-builder",
     "locale": "en",
     "title": "Audience Builder",
-    "summary": "Builds approved video, customer match, and Performance Max signal audience assets.",
+    "summary": "Builds approved video, customer match, and Performance Max signal audience assets under supervised autonomy.",
     "status": "draft",
     "category": "build-and-launch",
     "tags": ["audiences", "google-ads", "meta-ads", "remarketing"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Prepare audience assets from approved source records and audience definitions for use in campaign builds.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Prepare audience assets from approved source records and audience definitions for use in campaign builds under supervised oversight.",
     "capabilities": [
       "Build video audience definitions",
       "Prepare customer match audience inputs",
@@ -124,8 +124,8 @@
       "pmax_signal_definition"
     ],
     "outputs": ["audience_build", "audience_build_status"],
-    "autonomyLevel": "autonomous",
-    "autonomyCode": "A",
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
     "riskLevel": "high",
     "requiredPermissions": [
       "read:audience_scope",
@@ -141,7 +141,7 @@
       "Share customer data with unauthorized systems",
       "Activate campaigns"
     ],
-    "humanApprovalRequired": false,
+    "humanApprovalRequired": true,
     "limitations": [
       "Audience construction must use approved source data and definitions.",
       "The agent does not authorize the underlying data source or campaign activation."
@@ -156,7 +156,7 @@
     "category": "build-and-launch",
     "tags": ["qa", "pre-launch", "google-ads", "meta-ads"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Verify that campaign builds match approved URLs, budgets, negatives, tracking requirements, and other launch criteria before activation.",
     "capabilities": [
       "Compare campaign builds against approval records",
@@ -205,7 +205,7 @@
     "category": "build-and-launch",
     "tags": ["tracking", "validation", "conversions", "gtm"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Verify that approved tracking implementations are producing expected conversion and tag-health signals after launch.",
     "capabilities": [
       "Check conversion data flow",
