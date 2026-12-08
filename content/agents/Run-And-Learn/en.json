@@ -8,7 +8,7 @@
     "category": "run-and-learn",
     "tags": ["monitoring", "spend", "traffic", "conversions", "anomalies"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Detect meaningful daily changes in spend, traffic, and conversion activity so operational issues can be surfaced quickly.",
     "capabilities": [
       "Compare current daily performance against configured monitoring thresholds",
@@ -58,7 +58,7 @@
     "category": "run-and-learn",
     "tags": ["offline-sales", "conversions", "google-ads", "data-matching"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Match validated offline sales records to known leads or campaign attribution records and submit eligible conversion data to Google.",
     "capabilities": [
       "Read approved offline sales records",
@@ -108,7 +108,7 @@
     "id": "search-terms-reviewer",
     "locale": "en",
     "title": "Search Terms Reviewer",
-    "summary": "Classifies search queries, applies safe negative keyword rules, and proposes new keywords from search-term evidence.",
+    "summary": "Classifies search queries, proposes negative keyword rules, and suggests new keywords from search-term evidence under supervised review.",
     "status": "draft",
     "category": "run-and-learn",
     "tags": [
@@ -119,14 +119,13 @@
       "optimization"
     ],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
-    "purpose": "Review search-term performance and classification to identify safe negative keywords and evidence-based keyword opportunities.",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "purpose": "Review search-term performance and classification to propose safe negative keywords and evidence-based keyword opportunities for human approval.",
     "capabilities": [
       "Classify search queries against configured rules",
       "Identify queries eligible for safe negative keyword treatment",
       "Propose keyword additions from relevant search-term evidence",
-      "Apply only explicitly authorized automatic negative keyword rules",
-      "Record classifications and resulting actions"
+      "Record classifications and resulting proposals for human review"
     ],
     "inputs": [
       "search_term_records",
@@ -139,8 +138,8 @@
       "negative_keyword_update",
       "keyword_proposal_record"
     ],
-    "autonomyLevel": "autonomous",
-    "autonomyCode": "A",
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
     "riskLevel": "high",
     "requiredPermissions": [
       "read:search_terms",
@@ -152,18 +151,17 @@
       "write:keyword_proposal_record"
     ],
     "prohibitedActions": [
-      "Add unsafe or ambiguous negatives automatically",
-      "Delete keywords without an approved rule",
+      "Apply negative keywords directly without human approval",
+      "Delete keywords automatically",
       "Change bids or budgets",
       "Change campaign structure",
       "Modify targeting",
-      "Apply competitor negatives without an applicable rule"
+      "Apply competitor negatives without review"
     ],
-    "humanApprovalRequired": false,
+    "humanApprovalRequired": true,
     "limitations": [
-      "Only safe negative keyword actions covered by explicit rules may be automated",
-      "Ambiguous opportunities remain proposals",
-      "Search-term classification does not authorize unrelated campaign changes"
+      "Negative keyword and keyword proposals require human review before campaign application.",
+      "Search-term classification does not authorize direct account changes."
     ]
   },
   {
@@ -181,7 +179,7 @@
       "traffic-light"
     ],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Evaluate performance against approved targets and identify evidence-based optimization opportunities.",
     "capabilities": [
       "Compare performance against approved ROAS targets",
@@ -237,7 +235,7 @@
       "competition"
     ],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Coordinate evidence gathering from specialized diagnostic units and consolidate their findings into a structured diagnosis.",
     "capabilities": [
       "Receive a diagnosis request",
@@ -295,7 +293,7 @@
     "category": "run-and-learn",
     "tags": ["landing-page", "diagnosis", "usability", "ad-alignment"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Identify evidence-based landing-page issues that may contribute to advertising performance changes.",
     "capabilities": [
       "Review landing-page accessibility and usability signals",
@@ -341,7 +339,7 @@
     "category": "run-and-learn",
     "tags": ["competition", "pricing", "auction-insights", "diagnosis"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Assess competitive and pricing signals that may explain material changes in advertising performance.",
     "capabilities": [
       "Review approved auction insight records",
@@ -389,7 +387,7 @@
     "category": "run-and-learn",
     "tags": ["cross-channel", "ga4", "organic", "diagnosis"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Determine whether changes in organic or other acquisition channels coincide with paid-media performance changes.",
     "capabilities": [
       "Review GA4 acquisition-channel performance",
@@ -433,7 +431,7 @@
     "category": "run-and-learn",
     "tags": ["execution", "optimization", "approvals", "audit", "recheck"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Execute explicitly approved campaign changes while enforcing approval prerequisites and recording immutable operational evidence.",
     "capabilities": [
       "Read approved change records",
@@ -484,17 +482,17 @@
     "id": "meta-ad-reviewer",
     "locale": "en",
     "title": "Meta Ad Reviewer",
-    "summary": "Reviews Meta creative performance, pauses eligible underperformers according to approved rules, and requests replacement assets when fatigue is detected.",
+    "summary": "Reviews Meta creative performance, proposes underperformance actions, and requests replacement assets when fatigue is detected under supervised review.",
     "status": "draft",
     "category": "run-and-learn",
     "tags": ["meta", "creative", "fatigue", "performance", "assets"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
-    "purpose": "Evaluate Meta creative performance and apply only approved underperformance actions while identifying creative fatigue and asset needs.",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "purpose": "Evaluate Meta creative performance to propose underperformance actions and asset requests for human review.",
     "capabilities": [
       "Rank Meta creatives using approved performance criteria",
       "Detect configured creative fatigue signals",
-      "Pause eligible underperforming creatives according to approved rules",
+      "Propose underperforming creative pauses for human review",
       "Create replacement asset requests",
       "Record creative review results"
     ],
@@ -509,8 +507,8 @@
       "meta_creative_action_result",
       "creative_asset_request"
     ],
-    "autonomyLevel": "autonomous",
-    "autonomyCode": "B",
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
     "riskLevel": "high",
     "requiredPermissions": [
       "read:meta_creative_performance",
@@ -522,18 +520,18 @@
       "write:creative_asset_request"
     ],
     "prohibitedActions": [
+      "Pause ads or apply changes without human approval",
       "Change campaign budgets",
       "Change targeting",
       "Create unapproved creative claims",
-      "Apply actions outside approved performance rules",
       "Modify creative assets directly",
-      "Bypass required Meta configuration controls"
+      "Bypass required configuration controls"
     ],
-    "humanApprovalRequired": false,
+    "humanApprovalRequired": true,
     "limitations": [
-      "Automatic actions are restricted to explicitly approved rules",
-      "Asset production remains outside the unit's scope",
-      "Creative fatigue signals require sufficient performance history"
+      "Proposed creative actions require human review before campaign application.",
+      "Asset production remains outside the unit's scope.",
+      "Creative fatigue signals require sufficient performance history."
     ]
   },
   {
@@ -545,7 +543,7 @@
     "category": "run-and-learn",
     "tags": ["seasonality", "holidays", "calendar", "creative", "planning"],
     "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "purpose": "Identify upcoming regional holidays and seasonal events that may require changes to offers, messaging, or creative planning.",
     "capabilities": [
       "Monitor configured regional calendars",
