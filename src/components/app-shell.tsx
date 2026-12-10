@@ -88,11 +88,11 @@ function AppShellContent({ lang, children }: AppShellProps) {
             className="flex items-center gap-2 font-semibold"
           >
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <span>PP</span>
+              <span>PS</span>
             </div>
 
             <span className="group-data-[collapsible=icon]:hidden">
-              Project Pedro
+              Project Surfer
             </span>
           </Link>
         </SidebarHeader>
@@ -178,7 +178,7 @@ function AppShellContent({ lang, children }: AppShellProps) {
         <header className="flex h-14 items-center gap-3 border-b px-4">
           <SidebarTrigger />
 
-          <div className="text-sm font-medium">Project Pedro</div>
+          <div className="text-sm font-medium">Project Surfer</div>
         </header>
 
         <main className="flex-1 p-6 md:p-8">{children}</main>

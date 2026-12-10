@@ -8,7 +8,7 @@
     "category": "prepare",
     "tags": ["sales", "lead", "email", "referral"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Prepare a proposed email reply for a referred lead using approved templates and the available lead information.",
     "capabilities": [
       "Read referral lead information",
@@ -47,7 +47,7 @@
     "category": "prepare",
     "tags": ["sales", "client", "brief", "research"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Create a standardized one-page business brief from client form information and permitted website research.",
     "capabilities": [
       "Read client intake information",
@@ -86,7 +86,7 @@
     "category": "prepare",
     "tags": ["sales", "budget", "channels", "search"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Evaluate available search demand and CPC economics and prepare a budget and channel recommendation for the sales meeting.",
     "capabilities": [
       "Analyze search volume",
@@ -131,7 +131,7 @@
     "category": "prepare",
     "tags": ["sales", "proposal", "contract", "commercial"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Prepare a client-specific proposal and contract draft using approved commercial terms and templates.",
     "capabilities": [
       "Read approved commercial terms",
@@ -180,7 +180,7 @@
     "category": "prepare",
     "tags": ["onboarding", "access", "client", "operations"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Coordinate the onboarding checklist, track required client access, and initialize the client record for delivery.",
     "capabilities": [
       "Create onboarding checklists",
@@ -226,7 +226,7 @@
     "category": "prepare",
     "tags": ["sales", "roas", "budget", "economics"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
     "purpose": "Calculate the minimum viable ROAS using order value, taxes, margins, shipping, and other approved economic inputs.",
     "capabilities": [
       "Read approved unit economics",
@@ -265,6 +265,8 @@
     "status": "draft",
     "category": "prepare",
     "tags": ["sales", "demand", "channels", "keywords", "proposal"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
     "purpose": "Provide Pedro, during sales and at the start of a new client, with a channel and campaign type recommendation based on volume, intent, CPC, and budget, with explicit assumptions.",
     "capabilities": [
       "Read client website categories and prices",
@@ -298,7 +300,6 @@
     "autonomyLevel": "supervised",
     "autonomyCode": "C",
     "riskLevel": "medium",
-    "llmUse": "none by default; optional for the proposal text",
     "requiredPermissions": [
       "read:client_intake",
       "read:public_website_data",

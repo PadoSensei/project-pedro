@@ -2,19 +2,19 @@
   {
     "id": "lead-reply-drafter",
     "locale": "pt",
-    "title": "Redator de Respostas a Leads",
-    "summary": "Prepara respostas de e-mail para leads indicados usando modelos aprovados, para revisão e envio por Pedro.",
+    "title": "Rascunhador de Resposta a Leads",
+    "summary": "Cria rascunhos de respostas por e-mail para leads de indicação usando modelos aprovados para Pedro revisar e enviar.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "lead", "email", "indicacao"],
+    "tags": ["sales", "lead", "email", "referral"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Preparar uma resposta de e-mail proposta para um lead indicado usando modelos aprovados e as informações disponíveis do lead.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Preparar uma proposta de resposta por e-mail para um lead indicado usando modelos aprovados e as informações disponíveis do lead.",
     "capabilities": [
       "Ler informações do lead indicado",
       "Selecionar um modelo de resposta aprovado",
-      "Redigir uma resposta personalizada",
-      "Identificar informações ausentes antes da redação"
+      "Rascunhar uma resposta de e-mail personalizada",
+      "Identificar informações ausentes antes de rascunhar"
     ],
     "inputs": ["referral_lead_record", "approved_reply_template"],
     "outputs": ["draft_lead_reply"],
@@ -27,33 +27,33 @@
       "write:draft_replies"
     ],
     "prohibitedActions": [
-      "Enviar e-mail ao lead",
-      "Alterar modelos aprovados",
+      "Enviar um e-mail para o lead",
+      "Modificar modelos aprovados",
       "Inventar preços, compromissos ou informações do cliente",
       "Alterar registros de leads"
     ],
     "humanApprovalRequired": true,
     "limitations": [
       "Pedro deve revisar e enviar a resposta final.",
-      "O agente só pode utilizar informações presentes nos registros de entrada e nos modelos aprovados."
+      "O agente só pode usar informações disponíveis nos registros de entrada e modelos aprovados."
     ]
   },
   {
     "id": "client-brief-builder",
     "locale": "pt",
     "title": "Construtor de Briefing do Cliente",
-    "summary": "Cria um briefing empresarial conciso a partir das informações fornecidas pelo cliente e dos dados disponíveis no site.",
+    "summary": "Constrói um briefing de negócios conciso a partir das informações enviadas pelo cliente e dados disponíveis do site.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "cliente", "briefing", "pesquisa"],
+    "tags": ["sales", "client", "brief", "research"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Criar um briefing empresarial padronizado a partir das informações do formulário do cliente e de pesquisas permitidas no site.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Criar um briefing de negócios padronizado de uma página a partir de informações de formulário do cliente e pesquisa permitida no site.",
     "capabilities": [
-      "Ler informações de entrada do cliente",
-      "Extrair fatos relevantes sobre o negócio",
-      "Analisar informações públicas do site",
-      "Produzir um briefing empresarial padronizado"
+      "Ler informações de intake do cliente",
+      "Extrair fatos relevantes do negócio",
+      "Analisar informações publicamente disponíveis do site",
+      "Produzir um briefing de negócios padronizado"
     ],
     "inputs": ["client_intake_record", "client_website_reference"],
     "outputs": ["client_business_brief"],
@@ -68,31 +68,31 @@
     "prohibitedActions": [
       "Entrar em contato com o cliente",
       "Alterar informações fornecidas pelo cliente",
-      "Inventar fatos sobre o negócio",
-      "Acessar sistemas autenticados sem um contrato de integração explícito"
+      "Inventar fatos de negócios",
+      "Acessar sistemas autenticados sem um contrato explícito de integração"
     ],
     "humanApprovalRequired": false,
     "limitations": [
-      "A pesquisa de sites fica limitada a informações públicas permitidas.",
-      "O briefing é informativo e não constitui uma decisão comercial ou estratégica."
+      "A pesquisa no site é limitada a informações públicas permitidas.",
+      "O briefing é informativo e não constitui uma decisão de vendas ou estratégia."
     ]
   },
   {
     "id": "budget-channel-checker",
     "locale": "pt",
-    "title": "Analisador de Orçamento e Canais",
-    "summary": "Analisa demanda de busca e economia de CPC para recomendar orçamento inicial e combinação de canais para discussão comercial.",
+    "title": "Verificador de Orçamento e Canais",
+    "summary": "Analisa a demanda de busca e a economia de CPC para recomendar um orçamento inicial e o mix de canais para discussões de vendas.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "orcamento", "canais", "busca"],
+    "tags": ["sales", "budget", "channels", "search"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Avaliar a demanda de busca e a economia de CPC disponíveis e preparar uma recomendação de orçamento e canais para a reunião comercial.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Avaliar a demanda de busca disponível e a economia de CPC e preparar uma recomendação de orçamento e canal para a reunião de vendas.",
     "capabilities": [
-      "Analisar volume de buscas",
+      "Analisar volume de busca",
       "Analisar dados de CPC",
-      "Estimar economia de tráfego",
-      "Comparar potenciais canais de aquisição",
+      "Estimar a economia de tráfego",
+      "Comparar canais de aquisição em potencial",
       "Preparar uma recomendação para revisão humana"
     ],
     "inputs": [
@@ -111,33 +111,33 @@
       "write:budget_recommendation"
     ],
     "prohibitedActions": [
-      "Comprometer um orçamento",
-      "Criar ou alterar campanhas",
-      "Apresentar uma recomendação como decisão aprovada",
+      "Comprometer orçamento",
+      "Lançar ou modificar campanhas",
+      "Apresentar uma recomendação como uma decisão aprovada",
       "Inventar dados de mercado ou benchmarks"
     ],
     "humanApprovalRequired": true,
     "limitations": [
-      "As recomendações são insumos para o processo comercial e exigem revisão de Pedro.",
-      "Orçamento e seleção de canais continuam sendo decisões humanas."
+      "As recomendações são entradas para o processo de vendas e exigem revisão de Pedro.",
+      "Orçamentos reais e seleção de canais continuam sendo decisões humanas."
     ]
   },
   {
     "id": "proposal-contract-drafter",
     "locale": "pt",
-    "title": "Redator de Propostas e Contratos",
-    "summary": "Preenche modelos aprovados de proposta e contrato com informações comerciais específicas do cliente para revisão de Pedro.",
+    "title": "Rascunhador de Propostas e Contratos",
+    "summary": "Preenche modelos aprovados de propostas e contratos com informações comerciais específicas do cliente para Pedro revisar.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "proposta", "contrato", "comercial"],
+    "tags": ["sales", "proposal", "contract", "commercial"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Preparar uma proposta e um contrato específicos para o cliente usando termos comerciais e modelos aprovados.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Preparar um rascunho de proposta e contrato específico para o cliente usando termos comerciais e modelos aprovados.",
     "capabilities": [
       "Ler termos comerciais aprovados",
       "Preencher modelos de proposta",
       "Preencher modelos de contrato",
-      "Aplicar preços e condições de aviso aprovados",
+      "Aplicar termos aprovados de preços e prazos",
       "Sinalizar informações comerciais ausentes"
     ],
     "inputs": [
@@ -159,35 +159,35 @@
       "write:draft_contract"
     ],
     "prohibitedActions": [
-      "Enviar proposta ou contrato",
+      "Enviar uma proposta ou contrato",
       "Alterar preços aprovados",
-      "Alterar termos jurídicos aprovados",
+      "Alterar termos legais aprovados",
       "Aceitar ou executar um contrato",
       "Criar novas obrigações contratuais"
     ],
     "humanApprovalRequired": true,
     "limitations": [
       "Pedro deve revisar e enviar a proposta e o contrato finais.",
-      "Os termos jurídicos e comerciais devem vir de registros de origem aprovados."
+      "Termos legais e comerciais devem vir de registros de origem aprovados."
     ]
   },
   {
     "id": "onboarding-coordinator",
     "locale": "pt",
     "title": "Coordenador de Onboarding",
-    "summary": "Coordena solicitações de acesso, acompanha permissões necessárias e inicializa o estado de onboarding do cliente.",
+    "summary": "Coordena solicitações de acesso de onboarding, rastreia permissões necessárias e inicializa o estado de onboarding do cliente.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["onboarding", "acesso", "cliente", "operacoes"],
+    "tags": ["onboarding", "access", "client", "operations"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Coordenar o checklist de onboarding, acompanhar os acessos necessários e inicializar o registro do cliente para a operação.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Coordenar o checklist de onboarding, rastrear o acesso necessário do cliente e inicializar o registro do cliente para entrega.",
     "capabilities": [
       "Criar checklists de onboarding",
-      "Acompanhar acessos solicitados",
+      "Rastrear acessos solicitados",
       "Identificar permissões ausentes",
       "Enviar instruções de onboarding aprovadas",
-      "Atualizar o status do onboarding"
+      "Atualizar o status de onboarding"
     ],
     "inputs": [
       "client_record",
@@ -205,35 +205,35 @@
       "write:access_requests"
     ],
     "prohibitedActions": [
-      "Conceder permissões de contas",
-      "Criar ou modificar contas de publicidade",
+      "Conceder permissões de conta",
+      "Criar ou modificar contas de anúncios",
       "Alterar configurações de segurança do cliente",
       "Acessar credenciais ou segredos de autenticação",
-      "Executar implementação técnica em nome do cliente"
+      "Realizar implementação técnica em nome do cliente"
     ],
     "humanApprovalRequired": false,
     "limitations": [
-      "O agente pode coordenar e notificar, mas não concede acessos.",
-      "O cliente e operadores humanos continuam responsáveis por conceder permissões e concluir a configuração técnica."
+      "O agente pode coordenar e notificar, mas não concede acesso.",
+      "Operadores humanos e clientes permanecem responsáveis por conceder permissões e concluir a configuração técnica."
     ]
   },
   {
     "id": "roas-target-calculator",
     "locale": "pt",
-    "title": "Calculador de Meta de ROAS",
-    "summary": "Calcula o ROAS mínimo viável a partir da economia do pedido e prepara uma recomendação de meta para revisão.",
+    "title": "Calculadora de Meta de ROAS",
+    "summary": "Calcula o ROAS mínimo viável a partir da economia de pedidos e prepara uma recomendação de meta para revisão.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "roas", "orcamento", "economia"],
+    "tags": ["sales", "roas", "budget", "economics"],
     "createdAt": "2026-12-02T10:00:00-03:00",
-    "updatedAt": "2026-12-02T10:00:00-03:00",
-    "purpose": "Calcular o ROAS mínimo viável usando valor do pedido, impostos, margens, frete e outros dados econômicos aprovados.",
+    "updatedAt": "2026-12-06T10:00:00-03:00",
+    "purpose": "Calcular o ROAS mínimo viável usando valor do pedido, impostos, margens, frete e outros inputs econômicos aprovados.",
     "capabilities": [
-      "Ler dados econômicos aprovados",
-      "Calcular o ROAS mínimo viável",
+      "Ler economia unitária aprovada",
+      "Calcular ROAS mínimo viável",
       "Aplicar regras de cálculo definidas",
       "Produzir uma recomendação de meta",
-      "Sinalizar dados econômicos incompletos"
+      "Sinalizar inputs econômicos incompletos"
     ],
     "inputs": ["client_economics_record", "approved_roas_calculation_rules"],
     "outputs": ["roas_target_recommendation"],
@@ -248,13 +248,13 @@
     "prohibitedActions": [
       "Alterar preços ou margens do cliente",
       "Definir orçamento de conta",
-      "Alterar metas de campanha",
-      "Apresentar a meta calculada como decisão comercial aprovada"
+      "Modificar metas de campanha",
+      "Apresentar a meta calculada como uma decisão de negócios aprovada"
     ],
     "humanApprovalRequired": true,
     "limitations": [
-      "O cálculo depende de dados econômicos completos e corretos.",
-      "A meta resultante é uma recomendação e exige revisão humana."
+      "O cálculo depende de inputs econômicos completos e precisos.",
+      "A meta resultante é uma recomendação e requer revisão humana."
     ]
   },
   {
@@ -264,7 +264,9 @@
     "summary": "Estuda o cliente e a demanda de busca por país e propõe o canal principal, a tipologia de campanhas e o alerta de verba contra demanda, antes do planejamento.",
     "status": "draft",
     "category": "prepare",
-    "tags": ["vendas", "demanda", "canais", "palavras-chave", "proposta"],
+    "tags": ["sales", "demand", "channels", "keywords", "proposta"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
     "purpose": "Dar ao Pedro, na venda e no início de um cliente novo, uma recomendação de canal e de tipo de campanha baseada em volume, intenção, CPC e verba, com as premissas explícitas.",
     "capabilities": [
       "Ler categorias e preços do site do cliente",

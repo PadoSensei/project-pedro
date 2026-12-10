@@ -108,7 +108,7 @@ async function HomePageContent({
     <div className="mx-auto w-full max-w-6xl space-y-8">
       <section className="space-y-2">
         <p className="text-sm font-medium text-muted-foreground">
-          Project Pedro
+          Project Surfer
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">{t.title}</h1>
         <p className="text-muted-foreground">{t.subtitle}</p>
