@@ -256,5 +256,70 @@
       "The calculation depends on complete and accurate economic inputs.",
       "The resulting target is a recommendation and requires human review."
     ]
+  },
+  {
+    "id": "entry-analyst",
+    "locale": "en",
+    "title": "Entry Analyst",
+    "summary": "Studies the client and search demand by country and proposes the primary channel, campaign typology, and budget-vs-demand warning before planning.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["sales", "demand", "channels", "keywords", "proposal"],
+    "purpose": "Provide Pedro, during sales and at the start of a new client, with a channel and campaign type recommendation based on volume, intent, CPC, and budget, with explicit assumptions.",
+    "capabilities": [
+      "Read client website categories and prices",
+      "Obtain volume, competition, and CPC by country via Google Ads API",
+      "Classify intent and funnel stage using Pedro's keyword lists",
+      "Classify volume into configured ranges by country",
+      "Compare possible clicks with demand and flag low budgets",
+      "Recommend channel and priority using configured rules",
+      "Propose campaign typology: performance, coverage, and brand",
+      "Generate estimated scenarios using Planner forecasts when requested"
+    ],
+    "inputs": [
+      "client_intake_record",
+      "client_website_reference",
+      "target_markets",
+      "stated_budget",
+      "keyword_market_data",
+      "intent_word_lists",
+      "volume_thresholds",
+      "channel_rules",
+      "known_conversion_rate"
+    ],
+    "outputs": [
+      "demand_research_report",
+      "channel_recommendation",
+      "campaign_typology_proposal",
+      "budget_demand_warning",
+      "estimate_scenarios",
+      "proposal_draft"
+    ],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "llmUse": "none by default; optional for the proposal text",
+    "requiredPermissions": [
+      "read:client_intake",
+      "read:public_website_data",
+      "read:keyword_market_data",
+      "read:pedro_rules",
+      "write:demand_research_report",
+      "write:channel_recommendation",
+      "write:proposal_draft"
+    ],
+    "prohibitedActions": [
+      "Decide channel or budget",
+      "Send proposal to client",
+      "Present estimates without assumptions",
+      "Invent conversion rate or CTR",
+      "Create campaigns or modify accounts"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Volumes and CPCs are averages from the last 12 months and may change with competition",
+      "Without a client conversion rate, there is no CPA or ROAS estimate",
+      "Terms outside intent lists are marked as ambiguous for Pedro"
+    ]
   }
 ]

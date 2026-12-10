@@ -256,5 +256,69 @@
       "O cálculo depende de dados econômicos completos e corretos.",
       "A meta resultante é uma recomendação e exige revisão humana."
     ]
+  },
+  {
+    "id": "entry-analyst",
+    "locale": "pt",
+    "title": "Analista de Entrada",
+    "summary": "Estuda o cliente e a demanda de busca por país e propõe o canal principal, a tipologia de campanhas e o alerta de verba contra demanda, antes do planejamento.",
+    "status": "draft",
+    "category": "prepare",
+    "tags": ["vendas", "demanda", "canais", "palavras-chave", "proposta"],
+    "purpose": "Dar ao Pedro, na venda e no início de um cliente novo, uma recomendação de canal e de tipo de campanha baseada em volume, intenção, CPC e verba, com as premissas explícitas.",
+    "capabilities": [
+      "Ler categorias e preços do site do cliente",
+      "Obter volume, concorrência e CPC por país pela API do Google Ads",
+      "Classificar intenção e etapa do funil com as listas de palavras do Pedro",
+      "Classificar o volume em faixas configuradas por país",
+      "Comparar cliques possíveis com a demanda e sinalizar verba baixa",
+      "Recomendar canal e prioridade com regras configuradas",
+      "Propor a tipologia de campanhas: performance, cobertura e marca",
+      "Gerar cenários estimados com a previsão do Planejador, quando solicitado"
+    ],
+    "inputs": [
+      "client_intake_record",
+      "client_website_reference",
+      "target_markets",
+      "stated_budget",
+      "keyword_market_data",
+      "intent_word_lists",
+      "volume_thresholds",
+      "channel_rules",
+      "known_conversion_rate"
+    ],
+    "outputs": [
+      "demand_research_report",
+      "channel_recommendation",
+      "campaign_typology_proposal",
+      "budget_demand_warning",
+      "estimate_scenarios",
+      "proposal_draft"
+    ],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:client_intake",
+      "read:public_website_data",
+      "read:keyword_market_data",
+      "read:pedro_rules",
+      "write:demand_research_report",
+      "write:channel_recommendation",
+      "write:proposal_draft"
+    ],
+    "prohibitedActions": [
+      "Decidir o canal ou a verba",
+      "Enviar a proposta ao cliente",
+      "Apresentar estimativas sem as premissas",
+      "Inventar taxa de conversão ou CTR",
+      "Criar campanhas ou alterar contas"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Os volumes e CPCs são médias dos últimos 12 meses e podem mudar com a concorrência",
+      "Sem taxa de conversão do cliente, não há estimativa de CPA ou ROAS",
+      "Termos fora das listas de intenção ficam marcados como ambíguos para o Pedro"
+    ]
   }
 ]
