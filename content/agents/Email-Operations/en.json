@@ -1,0 +1,135 @@
+[
+  {
+    "id": "email-classifier",
+    "locale": "en",
+    "title": "Email Classifier & Friction Detector",
+    "summary": "Classifies incoming client emails, matches authorized senders, and detects friction signals to route items for drafting or human escalation.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "classification", "friction", "support"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Analyze incoming client communications, verify sender authorization, classify email type, and identify friction signals requiring immediate human escalation.",
+    "capabilities": [
+      "Read incoming email threads",
+      "Link sender to authorized client contacts",
+      "Classify email type (results question, drop inquiry, billing, complaint, etc.)",
+      "Detect friction signals (negative tone, money, contract, promises)",
+      "Route emails to drafting pipeline or direct human escalation"
+    ],
+    "inputs": [
+      "incoming_email_record",
+      "authorized_client_contacts",
+      "email_type_taxonomy",
+      "friction_signal_rules"
+    ],
+    "outputs": ["email_classification_result", "friction_escalation_record"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:incoming_emails",
+      "read:client_contacts",
+      "write:email_classification",
+      "write:friction_escalation"
+    ],
+    "prohibitedActions": [
+      "Reply directly to clients",
+      "Bypass human escalation on detected friction",
+      "Modify client contracts or records"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Emails with friction signals are immediately escalated without drafting",
+      "First-time contacts from new company representatives require human review"
+    ]
+  },
+  {
+    "id": "email-writer",
+    "locale": "en",
+    "title": "Email Writer Agent",
+    "summary": "Drafts client email replies in Pedro's voice using database metrics, style examples, and approved client rules.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "writing", "drafts", "llm", "voice"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Generate context-aware, database-backed email replies matching Pedro's tone and client communication history.",
+    "capabilities": [
+      "Fetch live campaign metrics and performance summaries from database",
+      "Draft replies matching email classification type",
+      "Incorporate stylistic examples from Pedro's sent history",
+      "Apply client-specific communication rules"
+    ],
+    "inputs": [
+      "email_classification_result",
+      "database_metrics_snapshot",
+      "pedro_writing_examples",
+      "client_communication_rules"
+    ],
+    "outputs": ["email_draft_reply"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:email_classification",
+      "read:database_metrics",
+      "read:writing_examples",
+      "write:email_draft"
+    ],
+    "prohibitedActions": [
+      "Send emails autonomously without checker validation and approval",
+      "Promise future results or ROAS guarantees",
+      "Write metrics not present in the single database"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Initial deployment routes all drafts to Pedro's approval inbox",
+      "Autonomy promotion requires meeting consecutive unedited thresholds per email type"
+    ]
+  },
+  {
+    "id": "email-checker-validator",
+    "locale": "en",
+    "title": "Email Checker & Validator",
+    "summary": "Audits drafted email responses against database metrics, banned promises, and language rules before human review.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "qa", "validation", "checker", "security"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Ensure 100% factual accuracy and policy compliance of every drafted email before it reaches Pedro or the client.",
+    "capabilities": [
+      "Cross-reference drafted numbers against live database records",
+      "Scan for banned phrases, performance guarantees, or unapproved promises",
+      "Verify language parity with client record",
+      "Flag discrepancies for human correction"
+    ],
+    "inputs": [
+      "email_draft_reply",
+      "database_metrics_snapshot",
+      "banned_phrases_list",
+      "client_language_record"
+    ],
+    "outputs": ["email_validation_result", "qa_failure_record"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:email_draft",
+      "read:database_metrics",
+      "read:validation_rules",
+      "write:email_validation"
+    ],
+    "prohibitedActions": [
+      "Send unverified drafts",
+      "Modify draft content directly",
+      "Override validation failures without human sign-off"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Failed checks automatically route drafts to Pedro with flagged errors",
+      "Does not fix text; only validates and gates"
+    ]
+  }
+]

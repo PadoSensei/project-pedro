@@ -1,0 +1,135 @@
+[
+  {
+    "id": "email-classifier",
+    "locale": "pt",
+    "title": "Classificador de E-mails e Detector de Atrito",
+    "summary": "Classifica e-mails recebidos de clientes, valida remetentes autorizados e detecta sinais de atrito para direcionar respostas ou escalação humana.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "classification", "friction", "support"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Analisar comunicações recebidas de clientes, verificar autorização do remetente, classificar o tipo de e-mail e identificar sinais de atrito que exijam escalação humana imediata.",
+    "capabilities": [
+      "Ler threads de e-mails recebidos",
+      "Vincular o remetente a contatos autorizados do cliente",
+      "Classificar o tipo de e-mail (dúvida de resultados, queda de leads, faturamento, reclamação, etc.)",
+      "Detectar sinais de atrito (tom negativo, dinheiro, contrato, promessas)",
+      "Direcionar e-mails para o pipeline de rascunho ou escalação humana direta"
+    ],
+    "inputs": [
+      "incoming_email_record",
+      "authorized_client_contacts",
+      "email_type_taxonomy",
+      "friction_signal_rules"
+    ],
+    "outputs": ["email_classification_result", "friction_escalation_record"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "high",
+    "requiredPermissions": [
+      "read:incoming_emails",
+      "read:client_contacts",
+      "write:email_classification",
+      "write:friction_escalation"
+    ],
+    "prohibitedActions": [
+      "Responder diretamente aos clientes",
+      "Ignorar escalação humana em caso de atrito detectado",
+      "Modificar contratos ou registros de clientes"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "E-mails com sinais de atrito são imediatamente escalados sem geração de rascunho",
+      "Primeiros contatos de novos representantes de empresas exigem revisão humana"
+    ]
+  },
+  {
+    "id": "email-writer",
+    "locale": "pt",
+    "title": "Agente Redator de E-mails",
+    "summary": "Rascunha respostas de e-mail para clientes na voz de Pedro usando métricas do banco de dados, exemplos de estilo e regras aprovadas.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "writing", "drafts", "llm", "voice"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Gerar respostas de e-mail contextualizadas e baseadas em dados, alinhadas ao tom de Pedro e ao histórico de comunicação com o cliente.",
+    "capabilities": [
+      "Buscar métricas de campanhas em tempo real e resumos de performance do banco de dados",
+      "Rascunhar respostas correspondentes à classificação do e-mail",
+      "Incorporar exemplos estilísticos do histórico de e-mails enviados por Pedro",
+      "Aplicar regras de comunicação específicas do cliente"
+    ],
+    "inputs": [
+      "email_classification_result",
+      "database_metrics_snapshot",
+      "pedro_writing_examples",
+      "client_communication_rules"
+    ],
+    "outputs": ["email_draft_reply"],
+    "autonomyLevel": "supervised",
+    "autonomyCode": "C",
+    "riskLevel": "medium",
+    "requiredPermissions": [
+      "read:email_classification",
+      "read:database_metrics",
+      "read:writing_examples",
+      "write:email_draft"
+    ],
+    "prohibitedActions": [
+      "Enviar e-mails autonomamente sem validação do validador e aprovação",
+      "Prometer resultados futuros ou garantias de ROAS",
+      "Escrever métricas que não estejam presentes no banco de dados central"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "A implantação inicial direciona todos os rascunhos para a caixa de entrada de aprovação de Pedro",
+      "A promoção de autonomia exige atingir limiares consecutivos sem edições por tipo de e-mail"
+    ]
+  },
+  {
+    "id": "email-checker-validator",
+    "locale": "pt",
+    "title": "Validador e Verificador de E-mails",
+    "summary": "Audita respostas de e-mail rascunhadas contra métricas do banco de dados, promessas proibidas e regras de idioma antes da revisão humana.",
+    "status": "draft",
+    "category": "email-operations",
+    "tags": ["email", "qa", "validation", "checker", "security"],
+    "createdAt": "2026-12-10T10:00:00-03:00",
+    "updatedAt": "2026-12-10T10:00:00-03:00",
+    "purpose": "Garantir 100% de precisão factual e conformidade regulatória de cada e-mail rascunhado antes que ele chegue a Pedro ou ao cliente.",
+    "capabilities": [
+      "Cruzamento de números rascunhados com registros do banco de dados",
+      "Varredura em busca de frases proibidas, garantias de performance ou promessas não aprovadas",
+      "Verificar paridade de idioma com o registro do cliente",
+      "Sinalizar discrepâncias para correção humana"
+    ],
+    "inputs": [
+      "email_draft_reply",
+      "database_metrics_snapshot",
+      "banned_phrases_list",
+      "client_language_record"
+    ],
+    "outputs": ["email_validation_result", "qa_failure_record"],
+    "autonomyLevel": "manual",
+    "autonomyCode": "D",
+    "riskLevel": "critical",
+    "requiredPermissions": [
+      "read:email_draft",
+      "read:database_metrics",
+      "read:validation_rules",
+      "write:email_validation"
+    ],
+    "prohibitedActions": [
+      "Enviar rascunhos não verificados",
+      "Modificar o conteúdo do rascunho diretamente",
+      "Ignorar falhas de validação sem autorização humana"
+    ],
+    "humanApprovalRequired": true,
+    "limitations": [
+      "Verificações com falha direcionam os rascunhos automaticamente para Pedro com os erros sinalizados",
+      "Não corrige o texto; apenas valida e bloqueia"
+    ]
+  }
+]
