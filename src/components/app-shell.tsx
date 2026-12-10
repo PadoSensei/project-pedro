@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   ShieldCheck,
 } from "lucide-react";
+import { ThemeToggle } from "./theme-toggle";
 
 import {
   Sidebar,
@@ -156,7 +157,7 @@ function AppShellContent({ lang, children }: AppShellProps) {
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="p-3">
+        <SidebarFooter className="p-3 flex flex-col gap-2">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
@@ -171,6 +172,14 @@ function AppShellContent({ lang, children }: AppShellProps) {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
+
+          {/* Theme Toggle Component */}
+          <div className="flex items-center justify-between px-2 pt-2 border-t border-sidebar-border">
+            <span className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
+              Theme
+            </span>
+            <ThemeToggle />
+          </div>
         </SidebarFooter>
       </Sidebar>
 
